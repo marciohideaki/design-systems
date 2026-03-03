@@ -372,19 +372,12 @@
 .page-title { font-size: 18px; font-weight: 700; color: var(--c6-gray-950); margin-bottom: 4px; }
 .page-subtitle { font-size: 12px; color: var(--c6-gray-500); margin-bottom: 20px; }
 
-/* Hide inactive pages */
-.page-view { display: none !important; }
-.page-view--active { display: flex !important; flex: 1; }
+/* --- Dynamic Page Containers --- */
+#pre-auth-container:empty { display: none; }
+#pre-auth-container { position: fixed; inset: 0; z-index: 200; }
+#app-page-container { display: flex; flex: 1; }
 
 /* Main app container */
 #main-app { display: none; }
 #main-app.main-app--visible { display: block; }
 #main-app .layout { flex: 1; }
-
-/* Pre-auth pages fill screen */
-.page-view[data-page="login"],
-.page-view[data-page="senha"],
-.page-view[data-page="codigo"] { display: none !important; }
-.page-view--active[data-page="login"],
-.page-view--active[data-page="senha"],
-.page-view--active[data-page="codigo"] { display: block !important; }
