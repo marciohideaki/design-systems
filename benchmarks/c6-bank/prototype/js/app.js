@@ -25,6 +25,13 @@
         case 'go-login':
           C6Router.navigateTo('login');
           break;
+        case 'go-landing':
+          C6Router.navigateTo('landing');
+          break;
+        case 'scroll-features':
+          var features = document.getElementById('features');
+          if (features) features.scrollIntoView({ behavior: 'smooth' });
+          break;
       }
     });
   }
