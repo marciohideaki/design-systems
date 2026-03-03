@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C6 Bank - WebBanking Prototype</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- ========================================
+       PRE-AUTH: LOGIN
+       ======================================== -->
+  <div class="page-view page-view--active" data-page="login">
+    <div class="page-login">
+      <div class="login-box">
+        <div class="login-box__logo"><span>C6</span><span class="bank"> BANK</span></div>
+        <div class="login-box__photo">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="login-box__welcome">Bem-vindo de volta</div>
+        <div class="login-box__name">Marcio Maebara</div>
+        <div class="login-box__actions">
+          <button class="login-box__btn login-box__btn--primary" data-action="go-senha">Acessar conta</button>
+          <button class="login-box__btn login-box__btn--secondary" data-action="go-login">Entrar com outra conta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       PRE-AUTH: SENHA
+       ======================================== -->
+  <div class="page-view" data-page="senha">
+    <div class="page-senha">
+      <div class="senha-box">
+        <div class="login-box__logo" style="margin-bottom:24px"><span>C6</span><span class="bank"> BANK</span></div>
+        <div class="senha-box__title">Digite sua senha</div>
+        <div class="senha-box__subtitle">Use o teclado virtual abaixo</div>
+        <div class="senha-box__dots">
+          <div class="senha-dot"></div>
+          <div class="senha-dot"></div>
+          <div class="senha-dot"></div>
+          <div class="senha-dot"></div>
+          <div class="senha-dot"></div>
+          <div class="senha-dot"></div>
+        </div>
+        <div class="senha-keyboard">
+          <button class="senha-key">5<span>ou 9</span></button>
+          <button class="senha-key">0<span>ou 6</span></button>
+          <button class="senha-key">8<span>ou 1</span></button>
+          <button class="senha-key">7<span>ou 4</span></button>
+          <button class="senha-key">2<span>ou 3</span></button>
+        </div>
+        <button class="senha-box__enter" data-action="go-codigo">Entrar</button>
+        <a class="senha-box__forgot">Esqueceu a senha?</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       PRE-AUTH: CODIGO SEGURANCA
+       ======================================== -->
+  <div class="page-view" data-page="codigo">
+    <div class="page-codigo">
+      <div class="codigo-box">
+        <div class="login-box__logo" style="margin-bottom:24px"><span>C6</span><span class="bank"> BANK</span></div>
+        <div class="codigo-box__title">Codigo de Seguranca</div>
+        <div class="codigo-box__subtitle">Digite o codigo de 6 digitos enviado ao seu dispositivo</div>
+        <div class="codigo-inputs">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+        </div>
+        <button class="codigo-box__confirm" data-action="go-inicio">Confirmar</button>
+        <div class="codigo-box__info">
+          <div class="codigo-box__info-title">Locais Seguros</div>
+          <div class="codigo-box__info-text">Cadastre este dispositivo como local seguro para nao precisar digitar o codigo de seguranca nas proximas vezes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       MAIN APP LAYOUT
+       ======================================== -->
+  <div id="main-app">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <div class="topbar__logo"><span class="c6">C6</span><span class="bank">BANK</span></div>
+        <div class="topbar__nav-arrows">
+          <button class="topbar__nav-btn">&#8592;</button>
+          <button class="topbar__nav-btn">&#8594;</button>
+        </div>
+        <div class="topbar__controls">
+          <button class="topbar__zoom">100%</button>
+          <button class="topbar__ctrl-btn">&#8722;</button>
+          <button class="topbar__ctrl-btn">&#43;</button>
+        </div>
+        <button class="topbar__resumo">Resumo</button>
+      </div>
+      <div class="topbar__right">
+        <span class="topbar__session">Tempo restante da sessao - 60:00</span>
+        <span class="topbar__datetime">Seg, 02 de Mar - 20:55</span>
+        <span class="topbar__version">v1.14.27</span>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar__header">
+          <div class="sidebar__user">
+            <span class="sidebar__user-name">Marcio Maebara</span>
+            <div class="sidebar__user-icons">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar__account">
+          <div class="sidebar__account-row">
+            <span class="sidebar__account-dot"></span>
+            <span class="sidebar__account-label">Real</span>
+            <span class="sidebar__account-dots">&bull;&bull;&bull;&bull;</span>
+          </div>
+        </div>
+        <button class="sidebar__balance-toggle">Expandir saldos &#9662;</button>
+        <nav class="sidebar__nav">
+          <a class="nav-item nav-item--active" data-page="inicio">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+            Inicio
+          </a>
+          <a class="nav-item" data-page="extrato">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            Extrato
+          </a>
+          <a class="nav-item" data-page="pix">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+            Pix
+            <span class="nav-item__badge"></span>
+            <span class="nav-item__chevron">&#8250;</span>
+          </a>
+          <a class="nav-item" data-page="transferir">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span>
+            Transferir
+          </a>
+          <a class="nav-item" data-page="pagar">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+            Pagar
+            <span class="nav-item__badge"></span>
+            <span class="nav-item__chevron">&#8250;</span>
+          </a>
+          <a class="nav-item" data-page="cartoes">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+            Cartoes
+            <span class="nav-item__chevron">&#8250;</span>
+          </a>
+          <a class="nav-item" data-page="cobrar">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
+            Cobrar
+            <span class="nav-item__chevron">&#8250;</span>
+          </a>
+          <a class="nav-item" data-page="invest">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+            C6 Invest
+          </a>
+          <a class="nav-item" data-page="c6pay">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg></span>
+            C6 Pay
+            <span class="nav-item__chevron">&#8250;</span>
+          </a>
+          <a class="nav-item" data-page="seguranca">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+            Seguranca
+            <span class="nav-item__chevron">&#8250;</span>
+          </a>
+          <a class="nav-item">
+            <span class="nav-item__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+            Mais produtos
+            <span class="nav-item__chevron">&#8250;</span>
+          </a>
+        </nav>
+        <div class="sidebar__version">v1.138.0</div>
+        <div class="sidebar__footer">
+          <button class="sidebar__collapse">&#8249; Reduzir menu</button>
+        </div>
+      </aside>
+
+      <!-- CONTENT -->
+      <div class="content">
+        <div class="search-bar">
+          <input type="text" class="search-bar__input" placeholder='Diga o que voce procura. Exemplo "Pix"'>
+          <button class="search-bar__btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        </div>
+
+        <div class="main-scroll">
+
+          <!-- ====== PAGE: INICIO ====== -->
+          <div class="page-view" data-page="inicio">
+            <div class="main-content">
+              <h1 class="section-title">Para voce</h1>
+              <div class="update-info">
+                Ultima atualizacao em 02/03/2026 as 20:55 &nbsp;
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-1.64-8.36L23 10"/></svg>
+                <a href="#">Atualizar</a>
+              </div>
+
+              <div class="account-row">
+                <div class="account-box">
+                  <div class="account-box__header">
+                    <span class="account-box__dot"></span>
+                    <span class="account-box__label">Saldo Real</span>
+                  </div>
+                  <div class="account-box__value"><span class="masked">&bull;&bull;&bull;&bull;&bull;</span></div>
+                  <div class="account-box__sub">
+                    <div class="account-box__sub-label">Cheque Especial</div>
+                    <div class="account-box__sub-value">Saiba mais</div>
+                  </div>
+                </div>
+                <div class="account-box__arrow-col">&#8250;</div>
+                <div class="promo-card">
+                  <div class="promo-card__icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" fill="white" stroke="none"/></svg></div>
+                  <div class="promo-card__content">
+                    <div class="promo-card__title">Conheca a C6 Pay</div>
+                    <div class="promo-card__desc">Crie cobrancas e faca vendas on-line.</div>
+                    <div class="promo-card__link">Pedir agora</div>
+                  </div>
+                  <span class="promo-card__arrow">&#8250;</span>
+                </div>
+              </div>
+
+              <div class="extrato-header">
+                <span class="extrato-title">Extrato</span>
+                <div class="extrato-toggles">
+                  <button class="extrato-toggle">Consolidado</button>
+                  <button class="extrato-toggle extrato-toggle--active">Lista</button>
+                </div>
+              </div>
+
+              <div class="balance-grid">
+                <div class="balance-box">
+                  <div class="balance-box__header">
+                    <svg class="balance-box__icon" viewBox="0 0 24 24" fill="none" stroke="var(--c6-green-500)" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    <span class="balance-box__label">Entradas de marco</span>
+                  </div>
+                  <div class="balance-box__value"><span class="masked">&bull;&bull;&bull;&bull;&bull;</span></div>
+                  <span class="balance-box__arrow">&#8250;</span>
+                </div>
+                <div class="balance-box">
+                  <div class="balance-box__header">
+                    <svg class="balance-box__icon" viewBox="0 0 24 24" fill="none" stroke="var(--c6-red-600)" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                    <span class="balance-box__label">Saidas de marco</span>
+                  </div>
+                  <div class="balance-box__value"><span class="masked">&bull;&bull;&bull;&bull;&bull;</span></div>
+                  <span class="balance-box__arrow">&#8250;</span>
+                </div>
+              </div>
+
+              <div class="empty-columns">
+                <div class="empty-col">
+                  <div class="empty-state">
+                    <div class="empty-state__icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div>
+                    <div class="empty-state__title">Sem entradas recentes</div>
+                    <div class="empty-state__desc">As entradas do periodo aparecerao aqui.</div>
+                  </div>
+                </div>
+                <div class="empty-col">
+                  <div class="empty-state">
+                    <div class="empty-state__icon"><svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg></div>
+                    <div class="empty-state__title">Sem saidas recentes</div>
+                    <div class="empty-state__desc">As saidas do periodo aparecerao aqui.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="credit-card-section">
+                <div class="credit-card-visual">
+                  <div class="credit-card-visual__chip"></div>
+                  <div class="credit-card-visual__logo">C6</div>
+                  <div class="credit-card-visual__brand"><div class="credit-card-visual__brand-circles"><span></span><span></span></div></div>
+                </div>
+                <div class="credit-card-info">
+                  <div class="credit-card-info__label">Cartao C6</div>
+                  <div class="credit-card-info__number">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4521</div>
+                </div>
+                <div class="credit-card-section__lock"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+              </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right-panel">
+              <div class="panel-section">
+                <div class="panel-section__title">Pix</div>
+                <div class="pix-input-group">
+                  <div class="pix-input-group__header">
+                    <div class="pix-radio"><div class="pix-radio__inner"></div></div>
+                    <span class="pix-input-group__label">Chave Pix</span>
+                  </div>
+                  <div class="pix-sublabel">CPF, e-mail, celular ou chave aleatoria</div>
+                  <div class="pix-input-row">
+                    <input type="text" class="pix-input" placeholder="Digite a chave Pix">
+                    <button class="pix-btn-continue">Continuar</button>
+                  </div>
+                </div>
+                <div class="pix-menu">
+                  <div class="pix-menu-item">
+                    <div class="pix-menu-item__icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/></svg></div>
+                    <span class="pix-menu-item__label">Transferir via Pix</span>
+                    <span class="pix-menu-item__arrow">&#8250;</span>
+                  </div>
+                  <div class="pix-menu-item">
+                    <div class="pix-menu-item__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h.01M7 12h.01M7 17h.01M12 7h.01M12 12h.01M12 17h.01M17 7h.01M17 12h.01M17 17h.01"/></svg></div>
+                    <span class="pix-menu-item__label">Gerar QR Code</span>
+                    <span class="pix-menu-item__arrow">&#8250;</span>
+                  </div>
+                  <div class="pix-menu-item">
+                    <div class="pix-menu-item__icon"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.78 7.78 5.5 5.5 0 017.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+                    <span class="pix-menu-item__label">Minhas chaves</span>
+                    <span class="pix-menu-item__arrow">&#8250;</span>
+                  </div>
+                </div>
+                <div class="my-keys-section">
+                  <div style="font-size:11px;font-weight:600;color:var(--c6-gray-700);margin-bottom:6px">Minhas Chaves</div>
+                  <div class="key-item">
+                    <div class="key-item__icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg></div>
+                    <span class="key-item__type">CPF</span>
+                    <span class="key-item__value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;-&bull;&bull;</span>
+                    <span class="key-item__action">Copiar</span>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="panel-divider">
+
+              <div class="panel-section">
+                <div class="pagamentos-header">
+                  <div class="panel-section__title">Pagamentos</div>
+                  <a class="pagamentos-link" href="#">Central de Boletos</a>
+                </div>
+                <div class="boletos-card">
+                  <div class="boletos-card__header">
+                    <span class="boletos-card__title"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Central de Boletos</span>
+                    <span class="boletos-badge">Novo</span>
+                  </div>
+                  <div class="boletos-feature">
+                    <div class="boletos-feature__icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <div class="boletos-feature__text"><strong>Seguranca</strong> - Seus boletos em um so lugar com total seguranca.</div>
+                  </div>
+                  <div class="boletos-feature">
+                    <div class="boletos-feature__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                    <div class="boletos-feature__text"><strong>Organizacao</strong> - Acompanhe vencimentos e historico.</div>
+                  </div>
+                  <div class="boletos-footer">
+                    <div class="boletos-footer__terms">Ao ativar, voce aceita os <a href="#">termos de uso</a></div>
+                    <button class="btn-yellow">Ativar</button>
+                  </div>
+                </div>
+                <div class="pagamentos-actions">
+                  <a href="#">Pagar DARF</a>
+                  <a href="#">Debito automatico</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== PAGE: EXTRATO ====== -->
+          <div class="page-view" data-page="extrato">
+            <div class="main-content page-extrato">
+              <div class="page-title">Extrato</div>
+              <div class="page-subtitle">Acompanhe suas movimentacoes</div>
+
+              <div class="c6-tabs" style="margin-bottom:16px">
+                <button class="c6-tab c6-tab--active">Extrato</button>
+                <button class="c6-tab">Agendamentos</button>
+              </div>
+
+              <div class="c6-currency-tabs">
+                <button class="c6-currency-tab c6-currency-tab--active">
+                  <div class="c6-currency-tab__icon c6-currency-tab__icon--green">R$</div>
+                  <span class="c6-currency-tab__label">Real</span>
+                </button>
+                <button class="c6-currency-tab">
+                  <div class="c6-currency-tab__icon">US</div>
+                  <span class="c6-currency-tab__label">Dolar</span>
+                </button>
+                <button class="c6-currency-tab">
+                  <div class="c6-currency-tab__icon">EU</div>
+                  <span class="c6-currency-tab__label">Euro</span>
+                </button>
+                <button class="c6-currency-tab">
+                  <div class="c6-currency-tab__icon">At</div>
+                  <span class="c6-currency-tab__label">Atomos</span>
+                </button>
+              </div>
+
+              <div class="c6-filter-bar" style="margin-bottom:16px">
+                <button class="c6-chip c6-chip--active">Todos</button>
+                <button class="c6-chip">Entradas</button>
+                <button class="c6-chip">Saidas</button>
+                <button class="c6-chip">Periodo &#9662;</button>
+              </div>
+
+              <div class="transaction-list">
+                <div class="transaction-item">
+                  <div class="transaction-item__icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                  <div class="transaction-item__info">
+                    <div class="transaction-item__title">PIX Recebido - Joao Silva</div>
+                    <div class="transaction-item__date">01/03/2026</div>
+                  </div>
+                  <div class="transaction-item__amount transaction-item__amount--positive">+ R$ 1.500,00</div>
+                </div>
+                <div class="transaction-item">
+                  <div class="transaction-item__icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+                  <div class="transaction-item__info">
+                    <div class="transaction-item__title">Pagamento Boleto - CEMIG</div>
+                    <div class="transaction-item__date">28/02/2026</div>
+                  </div>
+                  <div class="transaction-item__amount transaction-item__amount--negative">- R$ 245,80</div>
+                </div>
+                <div class="transaction-item">
+                  <div class="transaction-item__icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/></svg></div>
+                  <div class="transaction-item__info">
+                    <div class="transaction-item__title">TED Enviada - Maria Santos</div>
+                    <div class="transaction-item__date">27/02/2026</div>
+                  </div>
+                  <div class="transaction-item__amount transaction-item__amount--negative">- R$ 3.200,00</div>
+                </div>
+                <div class="transaction-item">
+                  <div class="transaction-item__icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+                  <div class="transaction-item__info">
+                    <div class="transaction-item__title">Salario</div>
+                    <div class="transaction-item__date">25/02/2026</div>
+                  </div>
+                  <div class="transaction-item__amount transaction-item__amount--positive">+ R$ 8.500,00</div>
+                </div>
+                <div class="transaction-item">
+                  <div class="transaction-item__icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                  <div class="transaction-item__info">
+                    <div class="transaction-item__title">Cartao de Credito</div>
+                    <div class="transaction-item__date">20/02/2026</div>
+                  </div>
+                  <div class="transaction-item__amount transaction-item__amount--negative">- R$ 1.890,50</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Analysis Panel -->
+            <div class="right-panel">
+              <div class="analysis-panel">
+                <div class="analysis-panel__title">Analise</div>
+                <div class="analysis-panel__period">Marco 2026</div>
+                <div class="analysis-bar"><div class="analysis-bar__label"><span class="analysis-bar__label-name">Alimentacao</span><span class="analysis-bar__label-value">R$ 1.200</span></div><div class="analysis-bar__track"><div class="analysis-bar__fill analysis-bar__fill--blue" style="width:60%"></div></div></div>
+                <div class="analysis-bar"><div class="analysis-bar__label"><span class="analysis-bar__label-name">Transporte</span><span class="analysis-bar__label-value">R$ 450</span></div><div class="analysis-bar__track"><div class="analysis-bar__fill analysis-bar__fill--green" style="width:35%"></div></div></div>
+                <div class="analysis-bar"><div class="analysis-bar__label"><span class="analysis-bar__label-name">Moradia</span><span class="analysis-bar__label-value">R$ 2.800</span></div><div class="analysis-bar__track"><div class="analysis-bar__fill analysis-bar__fill--red" style="width:85%"></div></div></div>
+                <div class="analysis-bar"><div class="analysis-bar__label"><span class="analysis-bar__label-name">Lazer</span><span class="analysis-bar__label-value">R$ 380</span></div><div class="analysis-bar__track"><div class="analysis-bar__fill analysis-bar__fill--yellow" style="width:25%"></div></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== PAGE: PIX ====== -->
+          <div class="page-view page-pix" data-page="pix">
+            <div class="main-content">
+              <div class="page-title">Pix</div>
+              <div class="page-subtitle">Envie e receba pagamentos instantaneos</div>
+
+              <div class="c6-stepper" style="margin-bottom:24px">
+                <div class="c6-stepper__step"><div class="c6-stepper__dot c6-stepper__dot--current"></div><span class="c6-stepper__label c6-stepper__label--active">Favorecido</span></div>
+                <div class="c6-stepper__line"></div>
+                <div class="c6-stepper__step"><div class="c6-stepper__dot"></div><span class="c6-stepper__label">Detalhes</span></div>
+                <div class="c6-stepper__line"></div>
+                <div class="c6-stepper__step"><div class="c6-stepper__dot"></div><span class="c6-stepper__label">Comprovante</span></div>
+              </div>
+
+              <div style="font-size:14px;font-weight:600;color:var(--c6-gray-900);margin-bottom:12px">Favorecidos</div>
+              <div class="favorecidos-list">
+                <div class="favorecido-item"><div class="favorecido-item__avatar">JS</div><div class="favorecido-item__info"><div class="favorecido-item__name">Joao Silva</div><div class="favorecido-item__bank">Itau Unibanco</div></div></div>
+                <div class="favorecido-item"><div class="favorecido-item__avatar">MS</div><div class="favorecido-item__info"><div class="favorecido-item__name">Maria Santos</div><div class="favorecido-item__bank">Bradesco</div></div></div>
+                <div class="favorecido-item"><div class="favorecido-item__avatar">PO</div><div class="favorecido-item__info"><div class="favorecido-item__name">Pedro Oliveira</div><div class="favorecido-item__bank">C6 Bank</div></div></div>
+              </div>
+
+              <div class="pix-submenu">
+                <div class="pix-submenu__title">Opcoes Pix</div>
+                <div class="pix-submenu-item"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/></svg> Transferir</div>
+                <div class="pix-submenu-item"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Pagar com Pix</div>
+                <div class="pix-submenu-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h.01M7 12h.01M12 7h.01"/></svg> Cobrar via QR Code</div>
+                <div class="pix-submenu-item"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.78 7.78 5.5 5.5 0 017.78-7.78z"/></svg> Minhas Chaves Pix</div>
+              </div>
+            </div>
+            <div class="right-panel">
+              <div class="panel-section">
+                <div class="panel-section__title">Transferencia rapida</div>
+                <div class="pix-input-group">
+                  <div class="pix-input-group__header">
+                    <div class="pix-radio"><div class="pix-radio__inner"></div></div>
+                    <span class="pix-input-group__label">Chave Pix</span>
+                  </div>
+                  <div class="pix-input-row">
+                    <input type="text" class="pix-input" placeholder="Digite a chave Pix">
+                    <button class="pix-btn-continue">Continuar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== PAGE: TRANSFERIR ====== -->
+          <div class="page-view page-transferir" data-page="transferir">
+            <div class="main-content">
+              <div class="page-title">Transferir</div>
+              <div class="page-subtitle">Envie dinheiro para outras contas</div>
+
+              <div class="c6-toggle-group" style="margin-bottom:20px">
+                <button class="c6-toggle-btn c6-toggle-btn--active">PIX</button>
+                <button class="c6-toggle-btn">TED</button>
+              </div>
+
+              <div class="transfer-form">
+                <div class="transfer-section">
+                  <div class="transfer-section__title">Valor</div>
+                  <div class="c6-input-group">
+                    <label class="c6-input-label">Quanto deseja transferir?</label>
+                    <input type="text" class="c6-input c6-input--currency" placeholder="R$ 0,00">
+                  </div>
+                </div>
+
+                <div class="transfer-section">
+                  <div class="transfer-section__title">Data</div>
+                  <div class="c6-input-group">
+                    <label class="c6-input-label">Quando?</label>
+                    <input type="date" class="c6-input">
+                  </div>
+                </div>
+
+                <div class="transfer-section">
+                  <div class="transfer-section__title">Descricao</div>
+                  <textarea class="c6-textarea" placeholder="Adicione uma descricao (opcional)"></textarea>
+                </div>
+
+                <div class="transfer-balance-info">
+                  <div class="transfer-balance-info__label">Saldo disponivel</div>
+                  <div class="transfer-balance-info__value"><span class="masked">&bull;&bull;&bull;&bull;&bull;</span></div>
+                </div>
+
+                <div class="transfer-recipient">
+                  <div style="font-size:12px;font-weight:600;color:var(--c6-gray-700);margin-bottom:8px">Dados do destinatario</div>
+                  <div class="transfer-recipient__row"><span class="transfer-recipient__label">Nome</span><span class="transfer-recipient__value">Joao Silva</span></div>
+                  <div class="transfer-recipient__row"><span class="transfer-recipient__label">CPF</span><span class="transfer-recipient__value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;-00</span></div>
+                  <div class="transfer-recipient__row"><span class="transfer-recipient__label">Banco</span><span class="transfer-recipient__value">Itau Unibanco</span></div>
+                  <div class="transfer-recipient__row"><span class="transfer-recipient__label">Agencia</span><span class="transfer-recipient__value">0001</span></div>
+                  <div class="transfer-recipient__row"><span class="transfer-recipient__label">Conta</span><span class="transfer-recipient__value">&bull;&bull;&bull;&bull;&bull;-0</span></div>
+                </div>
+
+                <button class="c6-btn c6-btn--primary c6-btn--lg u-w-full" style="margin-top:20px">Continuar</button>
+              </div>
+            </div>
+            <div class="right-panel"></div>
+          </div>
+
+          <!-- ====== PAGE: PAGAR ====== -->
+          <div class="page-view page-pagar" data-page="pagar">
+            <div class="main-content">
+              <div class="page-title">Pagar</div>
+              <div class="page-subtitle">Pague boletos, contas e tributos</div>
+
+              <div class="c6-pill-tabs pagar-tabs" style="margin-bottom:20px">
+                <button class="c6-pill-tab c6-pill-tab--active">Boletos e tributos</button>
+                <button class="c6-pill-tab">Pix Copia e Cola</button>
+                <button class="c6-pill-tab">DARF</button>
+              </div>
+
+              <div class="barcode-input-group">
+                <div class="barcode-input-group__label">Codigo de barras ou linha digitavel</div>
+                <input type="text" class="barcode-input" placeholder="Digite ou cole o codigo de barras">
+              </div>
+
+              <div class="barcode-actions">
+                <button class="c6-btn c6-btn--secondary">Colar codigo</button>
+                <button class="c6-btn c6-btn--primary">Continuar</button>
+              </div>
+
+              <div style="margin-top:32px">
+                <div style="font-size:14px;font-weight:600;color:var(--c6-gray-900);margin-bottom:12px">Pagamentos recentes</div>
+                <div class="c6-empty-state">
+                  <svg class="c6-empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  <div class="c6-empty-state__title">Nenhum pagamento recente</div>
+                  <div class="c6-empty-state__desc">Seus pagamentos realizados aparecerao aqui para facil acesso.</div>
+                </div>
+              </div>
+            </div>
+            <div class="right-panel"></div>
+          </div>
+
+          <!-- ====== PAGE: CARTOES ====== -->
+          <div class="page-view page-cartoes" data-page="cartoes">
+            <div class="main-content">
+              <div class="page-title">Cartoes</div>
+              <div class="page-subtitle">Gerencie seus cartoes C6</div>
+
+              <div class="card-visual-large">
+                <div class="card-visual-large__chip"></div>
+                <div class="card-visual-large__number">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4521</div>
+                <div class="card-visual-large__footer">
+                  <span class="card-visual-large__name">MARCIO MAEBARA</span>
+                  <span class="card-visual-large__expiry">12/28</span>
+                </div>
+              </div>
+
+              <div style="font-size:14px;font-weight:600;color:var(--c6-gray-900);margin-bottom:12px">Ultimas transacoes</div>
+              <div class="card-timeline">
+                <div class="card-timeline__item"><span class="card-timeline__date">01/03</span><span class="card-timeline__desc">iFood</span><span class="card-timeline__amount">R$ 45,90</span></div>
+                <div class="card-timeline__item"><span class="card-timeline__date">28/02</span><span class="card-timeline__desc">Uber</span><span class="card-timeline__amount">R$ 23,50</span></div>
+                <div class="card-timeline__item"><span class="card-timeline__date">27/02</span><span class="card-timeline__desc">Amazon</span><span class="card-timeline__amount">R$ 189,90</span></div>
+                <div class="card-timeline__item"><span class="card-timeline__date">25/02</span><span class="card-timeline__desc">Supermercado Extra</span><span class="card-timeline__amount">R$ 342,15</span></div>
+                <div class="card-timeline__item"><span class="card-timeline__date">24/02</span><span class="card-timeline__desc">Netflix</span><span class="card-timeline__amount">R$ 39,90</span></div>
+              </div>
+
+              <div style="font-size:14px;font-weight:600;color:var(--c6-gray-900);margin-bottom:12px">Acoes</div>
+              <div class="card-actions">
+                <button class="card-action-btn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Baixar fatura</button>
+                <button class="card-action-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg> Limites</button>
+                <button class="card-action-btn"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Ver senha</button>
+                <button class="card-action-btn"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Bloquear cartao</button>
+              </div>
+
+              <div style="margin-top:24px">
+                <div style="font-size:14px;font-weight:600;color:var(--c6-gray-900);margin-bottom:12px">Fatura aberta - Marco 2026</div>
+                <div class="c6-summary">
+                  <div class="c6-summary__row"><span class="c6-summary__label">Total da fatura</span><span class="c6-summary__value">R$ 2.341,35</span></div>
+                  <div class="c6-summary__row"><span class="c6-summary__label">Limite disponivel</span><span class="c6-summary__value">R$ 7.658,65</span></div>
+                  <div class="c6-summary__row"><span class="c6-summary__label">Limite total</span><span class="c6-summary__value">R$ 10.000,00</span></div>
+                  <div class="c6-summary__row"><span class="c6-summary__label">Fechamento</span><span class="c6-summary__value">15/03/2026</span></div>
+                  <div class="c6-summary__row"><span class="c6-summary__label">Vencimento</span><span class="c6-summary__value">22/03/2026</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="right-panel"></div>
+          </div>
+
+          <!-- ====== PAGE: C6 INVEST ====== -->
+          <div class="page-view page-invest" data-page="invest">
+            <div class="main-content">
+              <div class="page-title">C6 Invest</div>
+              <div class="page-subtitle">Investimentos que fazem seu dinheiro render mais</div>
+
+              <div class="c6-pill-tabs invest-tabs" style="margin-bottom:20px">
+                <button class="c6-pill-tab c6-pill-tab--active invest-tab">Brasil</button>
+                <button class="c6-pill-tab invest-tab">Global</button>
+              </div>
+
+              <div class="c6-tabs" style="margin-bottom:20px">
+                <button class="c6-tab c6-tab--active">Meus Investimentos</button>
+                <button class="c6-tab">Home Broker</button>
+                <button class="c6-tab">Recomendados</button>
+              </div>
+
+              <div class="invest-card">
+                <div class="invest-card__header">
+                  <span class="invest-card__name">CDB C6 Bank</span>
+                  <span class="invest-card__badge c6-badge--info" style="padding:2px 8px;font-size:10px;border-radius:10px;background:var(--c6-blue-100);color:var(--c6-blue-600)">Renda Fixa</span>
+                </div>
+                <div class="invest-card__details">
+                  <div class="invest-card__detail"><div class="invest-card__detail-label">Rentabilidade</div><div class="invest-card__detail-value">115% CDI</div></div>
+                  <div class="invest-card__detail"><div class="invest-card__detail-label">Aplicacao minima</div><div class="invest-card__detail-value">R$ 1,00</div></div>
+                  <div class="invest-card__detail"><div class="invest-card__detail-label">Vencimento</div><div class="invest-card__detail-value">2 anos</div></div>
+                </div>
+              </div>
+
+              <div class="invest-card">
+                <div class="invest-card__header">
+                  <span class="invest-card__name">Tesouro Selic 2029</span>
+                  <span class="invest-card__badge" style="padding:2px 8px;font-size:10px;border-radius:10px;background:#dcfce7;color:#166534">Tesouro</span>
+                </div>
+                <div class="invest-card__details">
+                  <div class="invest-card__detail"><div class="invest-card__detail-label">Rentabilidade</div><div class="invest-card__detail-value">Selic + 0,12%</div></div>
+                  <div class="invest-card__detail"><div class="invest-card__detail-label">Aplicacao minima</div><div class="invest-card__detail-value">R$ 30,00</div></div>
+                  <div class="invest-card__detail"><div class="invest-card__detail-label">Vencimento</div><div class="invest-card__detail-value">01/03/2029</div></div>
+                </div>
+              </div>
+
+              <div class="invest-card">
+                <div class="invest-card__header">
+                  <span class="invest-card__name">Fundo C6 Renda Fixa</span>
+                  <span class="invest-card__badge" style="padding:2px 8px;font-size:10px;border-radius:10px;background:#fef9c3;color:#854d0e">Fundo</span>
+                </div>
+                <div class="invest-card__details">
+                  <div class="invest-card__detail"><div class="invest-card__detail-label">Rentabilidade</div><div class="invest-card__detail-value">108% CDI</div></div>
+                  <div class="invest-card__detail"><div class="invest-card__detail-label">Aplicacao minima</div><div class="invest-card__detail-value">R$ 100,00</div></div>
+                  <div class="invest-card__detail"><div class="invest-card__detail-label">Resgate</div><div class="invest-card__detail-value">D+1</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="right-panel"></div>
+          </div>
+
+          <!-- ====== PAGE: C6 PAY ====== -->
+          <div class="page-view page-c6pay" data-page="c6pay">
+            <div class="main-content">
+              <div class="page-title">C6 Pay</div>
+              <div class="page-subtitle">Gerencie suas vendas e pagamentos</div>
+
+              <div class="c6pay-submenu" style="margin-bottom:20px">
+                <div class="c6pay-submenu-item c6pay-submenu-item--active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg> Gestao</div>
+                <div class="c6pay-submenu-item"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg> Link de pagamento</div>
+                <div class="c6pay-submenu-item"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg> Minhas vendas</div>
+                <div class="c6pay-submenu-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Meus recebiveis</div>
+              </div>
+
+              <div class="c6pay-stats">
+                <div class="c6pay-stat">
+                  <div class="c6pay-stat__label">Total vendido</div>
+                  <div class="c6pay-stat__value">R$ 0,00</div>
+                </div>
+                <div class="c6pay-stat">
+                  <div class="c6pay-stat__label">Vendas do mes</div>
+                  <div class="c6pay-stat__value">0</div>
+                </div>
+              </div>
+
+              <div class="c6-empty-state">
+                <svg class="c6-empty-state__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="14" width="40" height="28" rx="4"/><path d="M16 14V10a8 8 0 0116 0v4"/></svg>
+                <div class="c6-empty-state__title">Nenhuma venda realizada</div>
+                <div class="c6-empty-state__desc">Crie um link de pagamento ou compartilhe o QR Code para comecar a receber.</div>
+              </div>
+
+              <button class="c6-btn c6-btn--primary c6-btn--lg" style="margin-top:16px">Criar link de pagamento</button>
+            </div>
+            <div class="right-panel"></div>
+          </div>
+
+          <!-- ====== PAGE: COBRAR ====== -->
+          <div class="page-view page-cobrar" data-page="cobrar">
+            <div class="main-content">
+              <div class="page-title">Cobrar</div>
+              <div class="page-subtitle">Receba pagamentos via QR Code ou link</div>
+
+              <div class="cobrar-form">
+                <div class="cobrar-form__title">Qual valor voce quer receber?</div>
+                <div class="cobrar-form__subtitle">Gere um QR Code para compartilhar</div>
+
+                <div class="c6-input-group" style="margin-bottom:16px;text-align:left">
+                  <label class="c6-input-label">Valor</label>
+                  <input type="text" class="c6-input c6-input--currency" placeholder="R$ 0,00">
+                </div>
+
+                <div class="c6-input-group" style="margin-bottom:24px;text-align:left">
+                  <label class="c6-input-label">Descricao (opcional)</label>
+                  <input type="text" class="c6-input" placeholder="Ex: Aluguel, Servico...">
+                </div>
+
+                <div class="cobrar-qr-placeholder">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="14" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg>
+                </div>
+
+                <button class="c6-btn c6-btn--primary c6-btn--lg u-w-full">Gerar QR Code</button>
+              </div>
+            </div>
+            <div class="right-panel"></div>
+          </div>
+
+          <!-- ====== PAGE: SEGURANCA ====== -->
+          <div class="page-view page-seguranca" data-page="seguranca">
+            <div class="main-content">
+              <div class="page-title">Seguranca</div>
+              <div class="page-subtitle">Gerencie as configuracoes de seguranca da sua conta</div>
+
+              <div class="security-item">
+                <div class="security-item__icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+                <div class="security-item__content"><div class="security-item__title">Alterar senha</div><div class="security-item__desc">Troque sua senha de acesso ao internet banking</div></div>
+                <span class="security-item__arrow">&#8250;</span>
+              </div>
+              <div class="security-item">
+                <div class="security-item__icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                <div class="security-item__content"><div class="security-item__title">Dispositivos autorizados</div><div class="security-item__desc">Gerencie os dispositivos que acessam sua conta</div></div>
+                <span class="security-item__arrow">&#8250;</span>
+              </div>
+              <div class="security-item">
+                <div class="security-item__icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div class="security-item__content"><div class="security-item__title">Locais seguros</div><div class="security-item__desc">Cadastre locais de confianca para login rapido</div></div>
+                <span class="security-item__arrow">&#8250;</span>
+              </div>
+              <div class="security-item">
+                <div class="security-item__icon"><svg viewBox="0 0 24 24"><path d="M12 11c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><path d="M19 8l2 2 4-4"/></svg></div>
+                <div class="security-item__content"><div class="security-item__title">Biometria</div><div class="security-item__desc">Ative o reconhecimento biometrico para acesso rapido</div></div>
+                <span class="security-item__arrow">&#8250;</span>
+              </div>
+              <div class="security-item">
+                <div class="security-item__icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+                <div class="security-item__content"><div class="security-item__title">Notificacoes</div><div class="security-item__desc">Configure alertas de seguranca e transacoes</div></div>
+                <span class="security-item__arrow">&#8250;</span>
+              </div>
+            </div>
+            <div class="right-panel"></div>
+          </div>
+
+        </div><!-- /main-scroll -->
+      </div><!-- /content -->
+    </div><!-- /layout -->
+  </div><!-- /main-app -->
+
+  <script src="js/app.js"></script>
+</body>
+</html>
