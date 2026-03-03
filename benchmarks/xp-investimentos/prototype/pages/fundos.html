@@ -1,0 +1,106 @@
+<header class="xp-header">
+  <div class="xp-header-logo">XP</div>
+  <nav class="xp-header-nav">
+    <a href="#" data-page="dashboard">Minha Conta</a>
+    <a href="#" data-page="extrato">Extrato</a>
+    <a href="#" data-page="carteira">Carteira</a>
+    <a href="#" data-page="fundos">Produtos</a>
+    <a href="#" data-page="transfer">Transferências</a>
+    <a href="#" data-page="ds">Design System</a>
+  </nav>
+  <div class="xp-header-actions">
+    <span class="xp-header-hide">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Esconder
+    </span>
+    <div class="xp-header-user">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Marcio Hideaki
+      <svg style="width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+  </div>
+</header>
+
+<!-- Sub nav -->
+<div class="xp-subnav">
+  <a href="#" class="active">Posição Atual</a>
+  <a href="#">Fundos Disponíveis</a>
+  <a href="#">Acompanhamento de Movimentações</a>
+  <a href="#">Compensação de Fundos</a>
+  <a href="#">Extrato de Fundos</a>
+</div>
+
+<div style="flex:1;background:var(--xp-white);">
+  <div style="max-width:1200px;margin:0 auto;padding:24px;">
+    <h1 style="font-size:32px;font-weight:500;margin-bottom:20px;">Fundos Imobiliários</h1>
+
+    <!-- Donut summary -->
+    <div style="display:flex;align-items:center;gap:32px;margin-bottom:32px;flex-wrap:wrap;">
+      <div class="donut-wrap">
+        <div class="donut" style="background:conic-gradient(var(--xp-gray-200) 0deg 360deg);">
+          <div class="donut-inner">
+            <div class="donut-label">Patrimônio<br>investido</div>
+            <div class="donut-val text-muted">0%</div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-label">Posição Atual ⓘ</div>
+          <div class="stat-value">R$ 0,00</div>
+          <div class="stat-note">R$0,00 processado ⓘ</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Total Aplicado ⓘ</div>
+          <div class="stat-value">R$ 0,00</div>
+          <div class="stat-note">0 ativos em processamento ⓘ</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Rentabilidade ⓘ</div>
+          <div class="stat-value">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumo de posições -->
+    <h2 style="font-size:20px;font-weight:500;margin-bottom:12px;">Resumo de posições</h2>
+    <div style="border-radius:var(--xp-radius-md);overflow:hidden;box-shadow:var(--xp-shadow-sm);margin-bottom:32px;">
+      <table class="xp-table" style="width:100%;">
+        <thead><tr>
+          <th>Ativo</th><th>Quantidade Total</th><th>Preço</th><th>Posição</th><th>Rentabilidade</th>
+        </tr></thead>
+        <tbody><tr>
+          <td colspan="5" style="text-align:center;padding:24px;color:var(--xp-gray-500);font-size:14px;">Nenhum ativo encontrado</td>
+        </tr></tbody>
+      </table>
+    </div>
+
+    <!-- Proventos Futuros -->
+    <h2 style="font-size:20px;font-weight:500;margin-bottom:12px;">Proventos Futuros</h2>
+    <div style="border-radius:var(--xp-radius-md);overflow:hidden;box-shadow:var(--xp-shadow-sm);margin-bottom:32px;">
+      <table class="xp-table">
+        <thead><tr>
+          <th>Ativo</th><th>Quantidade Provisionada</th><th>Data Pagamento</th><th>Valor Provisionado</th>
+        </tr></thead>
+        <tbody><tr>
+          <td colspan="4" style="text-align:center;padding:24px;color:var(--xp-gray-500);font-size:14px;">Nenhum ativo encontrado</td>
+        </tr></tbody>
+      </table>
+    </div>
+
+    <!-- Proventos últimos 6 meses -->
+    <h2 style="font-size:20px;font-weight:500;margin-bottom:12px;">Proventos - Últimos 06 meses</h2>
+    <div style="border-radius:var(--xp-radius-md);overflow:hidden;box-shadow:var(--xp-shadow-sm);">
+      <table class="xp-table">
+        <thead><tr>
+          <th>Ativo</th><th>Out/2025</th><th>Nov/2025</th><th>Dez/2025</th><th>Jan/2026</th><th>Fev/2026</th><th>Mar/2026</th><th>Acumulado Total</th>
+        </tr></thead>
+        <tbody><tr>
+          <td colspan="8" style="text-align:center;padding:24px;color:var(--xp-gray-500);font-size:14px;">Nenhum provento encontrado</td>
+        </tr></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

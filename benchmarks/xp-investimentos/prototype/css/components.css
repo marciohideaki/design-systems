@@ -1,0 +1,287 @@
+/* ============================================================
+   XP DESIGN SYSTEM — COMPONENTS
+   ============================================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--xp-font);
+  font-size: var(--xp-text-md);
+  color: var(--xp-gray-950);
+  background: var(--xp-gray-100);
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; cursor: pointer; }
+button { cursor: pointer; font-family: var(--xp-font); border: none; outline: none; }
+ul { list-style: none; }
+img { max-width: 100%; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; font-family: var(--xp-font); font-weight: 500;
+  border: none; cursor: pointer; transition: opacity .15s, filter .15s;
+  white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { filter: brightness(.95); }
+.btn-primary {
+  background: var(--xp-brand); color: var(--xp-gray-950);
+  padding: 12px 24px; font-size: 15px; border-radius: var(--xp-radius-pill);
+}
+.btn-primary-sm {
+  background: var(--xp-brand); color: var(--xp-gray-950);
+  padding: 7px 14px; font-size: 13px; border-radius: 0;
+}
+.btn-secondary {
+  background: var(--xp-gray-600); color: var(--xp-white);
+  padding: 12px 24px; font-size: 15px; border-radius: var(--xp-radius-pill);
+}
+.btn-outline {
+  background: transparent; color: var(--xp-white);
+  padding: 12px 24px; font-size: 15px; border-radius: 0;
+  border: 2px solid var(--xp-white);
+}
+.btn-dark {
+  background: var(--xp-gray-950); color: var(--xp-white);
+  padding: 12px 24px; font-size: 14px; border-radius: 0;
+  text-transform: uppercase; letter-spacing: .5px;
+}
+.btn-ghost {
+  background: transparent; color: var(--xp-gray-950);
+  padding: 8px 0; font-size: 14px; border-radius: 0;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-ghost svg { width: 16px; height: 16px; }
+.btn-disabled {
+  background: var(--xp-gray-200); color: var(--xp-gray-500);
+  padding: 12px 24px; font-size: 15px; border-radius: var(--xp-radius-pill);
+  cursor: not-allowed;
+}
+.btn-link {
+  background: none; color: var(--xp-gray-950); border: none;
+  font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px;
+  padding: 0; cursor: pointer;
+}
+.btn-link::after { content: '→'; margin-left: 4px; }
+
+/* ============================================================
+   CHIPS / FILTER PILLS
+   ============================================================ */
+.chip {
+  display: inline-flex; align-items: center; padding: 6px 14px;
+  border-radius: var(--xp-radius-pill); font-size: 13px; font-weight: 400;
+  cursor: pointer; transition: background .15s, color .15s; border: 1px solid transparent;
+}
+.chip-selected { background: var(--xp-gray-950); color: var(--xp-white); border-color: var(--xp-gray-950); }
+.chip-default  { background: transparent; color: var(--xp-gray-500); border-color: var(--xp-gray-500); }
+
+/* ============================================================
+   CARDS / SURFACES
+   ============================================================ */
+.card {
+  background: var(--xp-white); border-radius: var(--xp-radius-md);
+  box-shadow: var(--xp-shadow-sm); overflow: hidden;
+}
+.card-dark { background: var(--xp-gray-800); border-radius: var(--xp-radius-md); }
+.card-section {
+  background: var(--xp-white); border-radius: var(--xp-radius-md);
+  padding: 24px; box-shadow: var(--xp-shadow-sm);
+}
+.section-title-accent { position: relative; margin-bottom: 24px; }
+.section-title-accent h2 { font-size: 20px; font-weight: 500; }
+.section-title-accent::after {
+  content: ''; display: block; width: 40px; height: 3px;
+  background: var(--xp-brand); margin-top: 8px;
+}
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+.alert {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 16px; border-radius: var(--xp-radius-sm);
+  font-size: 14px;
+}
+.alert-error   { background: var(--xp-danger);  color: var(--xp-white); }
+.alert-warning { background: var(--xp-warning); color: var(--xp-white); }
+.alert-info    { background: var(--xp-warning-bg); color: var(--xp-gray-950); border: 1px solid var(--xp-brand); }
+.alert-success { background: var(--xp-success-bg); color: var(--xp-success); border: 1px solid var(--xp-success); }
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge-risk {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--xp-white); flex-shrink: 0;
+}
+.badge-risk-low    { background: var(--xp-success); }
+.badge-risk-medium { background: var(--xp-warning); }
+.badge-risk-high   { background: var(--xp-danger); }
+.badge-new {
+  background: var(--xp-brand); color: var(--xp-gray-950);
+  font-size: 10px; font-weight: 700; padding: 2px 6px;
+  border-radius: var(--xp-radius-sm); text-transform: uppercase;
+}
+.badge-ci {
+  background: var(--xp-success); color: var(--xp-white);
+  font-size: 9px; font-weight: 700; padding: 1px 4px;
+  border-radius: var(--xp-radius-xs);
+}
+.badge-cat {
+  background: var(--xp-gray-100); color: var(--xp-gray-700);
+  font-size: 11px; font-weight: 500; padding: 3px 8px;
+  border-radius: var(--xp-radius-pill);
+}
+.tag-rentab {
+  background: var(--xp-gray-950); color: var(--xp-white);
+  font-size: 12px; font-weight: 500; padding: 3px 10px;
+  border-radius: var(--xp-radius-pill);
+}
+.tag-date {
+  background: var(--xp-gray-100); color: var(--xp-gray-950);
+  font-size: 12px; font-weight: 500; padding: 3px 10px;
+  border-radius: var(--xp-radius-pill);
+}
+
+/* ============================================================
+   FORM ELEMENTS
+   ============================================================ */
+.xp-input-wrap { position: relative; width: 100%; }
+.xp-input {
+  width: 100%; padding: 18px 16px 8px; background: var(--xp-gray-100);
+  border: none; border-bottom: 2px solid var(--xp-gray-200);
+  font-family: var(--xp-font); font-size: 16px; color: var(--xp-gray-950);
+  outline: none; transition: border-color .2s;
+}
+.xp-input:focus { border-bottom-color: var(--xp-brand); }
+.xp-label {
+  position: absolute; top: 12px; left: 16px;
+  font-size: 12px; color: var(--xp-gray-500); pointer-events: none;
+}
+.xp-input-icon {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--xp-gray-500);
+}
+.xp-select {
+  width: 100%; padding: 10px 40px 10px 14px;
+  background: var(--xp-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border: 1px solid var(--xp-gray-200); border-radius: var(--xp-radius-sm);
+  font-family: var(--xp-font); font-size: 14px; color: var(--xp-gray-500);
+  appearance: none; cursor: pointer;
+}
+.xp-search {
+  width: 100%; padding: 9px 40px 9px 36px;
+  background: var(--xp-white); border: 1px solid var(--xp-gray-200);
+  border-radius: var(--xp-radius-pill); font-family: var(--xp-font);
+  font-size: 14px; outline: none; color: var(--xp-gray-950);
+}
+.xp-search-wrap { position: relative; display: inline-block; }
+.xp-search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--xp-gray-400); font-size: 15px;
+}
+
+/* RADIO */
+.xp-radio-group { display: flex; gap: 20px; }
+.xp-radio { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 500; }
+.xp-radio input { accent-color: var(--xp-gray-950); width: 18px; height: 18px; }
+
+/* TOGGLE */
+.xp-toggle { position: relative; display: inline-block; width: 44px; height: 24px; }
+.xp-toggle input { opacity: 0; width: 0; height: 0; }
+.xp-toggle-slider {
+  position: absolute; inset: 0; background: var(--xp-gray-200);
+  border-radius: 24px; transition: background .2s; cursor: pointer;
+}
+.xp-toggle-slider::before {
+  content: ''; position: absolute; width: 18px; height: 18px;
+  background: var(--xp-white); border-radius: 50%;
+  bottom: 3px; left: 3px; transition: transform .2s;
+}
+.xp-toggle input:checked + .xp-toggle-slider { background: var(--xp-gray-950); }
+.xp-toggle input:checked + .xp-toggle-slider::before { transform: translateX(20px); }
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.xp-table { width: 100%; border-collapse: collapse; }
+.xp-table th {
+  background: var(--xp-gray-950); color: var(--xp-white);
+  font-size: 12px; font-weight: 500; text-align: left;
+  padding: 10px 12px; white-space: nowrap;
+}
+.xp-table td {
+  font-size: 12px; color: var(--xp-gray-950); padding: 10px 12px;
+  border-bottom: 1px solid var(--xp-gray-100); vertical-align: middle;
+}
+.xp-table tr:hover td { background: var(--xp-gray-warm); }
+.xp-table .td-name { font-weight: 500; font-size: 13px; }
+.xp-table .td-red { color: var(--xp-danger); font-weight: 500; }
+.xp-table .td-green { color: var(--xp-success); font-weight: 500; }
+
+/* ============================================================
+   ASSET CARD
+   ============================================================ */
+.asset-card {
+  background: var(--xp-white); border-radius: var(--xp-radius-md);
+  padding: 16px; box-shadow: var(--xp-shadow-sm); min-width: 240px; max-width: 340px;
+}
+.asset-card-header {
+  display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;
+}
+.asset-card-name { font-size: 15px; font-weight: 700; color: var(--xp-gray-950); }
+.asset-card-type { font-size: 12px; color: var(--xp-gray-500); margin-bottom: 12px; }
+.asset-card-row {
+  display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px;
+}
+.asset-card-row .label { color: var(--xp-gray-500); }
+.asset-card-row .val { font-weight: 500; color: var(--xp-gray-950); }
+.asset-card-footer {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 12px;
+}
+
+/* ============================================================
+   DONUT CHART (CSS)
+   ============================================================ */
+.donut-wrap { display: flex; align-items: center; gap: 24px; }
+.donut {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: conic-gradient(var(--xp-gray-200) 0deg 360deg);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.donut-inner {
+  width: 52px; height: 52px; background: var(--xp-white);
+  border-radius: 50%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+}
+.donut-label { font-size: 9px; color: var(--xp-gray-500); line-height: 1.2; }
+.donut-val   { font-size: 13px; font-weight: 600; }
+
+/* ============================================================
+   CHART PLACEHOLDER
+   ============================================================ */
+.chart-container {
+  width: 100%; height: 160px; background: var(--xp-white);
+  border-radius: var(--xp-radius-md); position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.chart-line {
+  width: 100%; height: 100%; position: absolute; top: 0; left: 0;
+}
+.chart-label { font-size: 11px; color: var(--xp-gray-500); padding: 8px 12px; }
+.chart-legend { display: flex; gap: 16px; padding: 8px 12px; font-size: 12px; }
+.chart-legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+/* ============================================================
+   STAT ROW
+   ============================================================ */
+.stat-row { display: flex; gap: 32px; flex-wrap: wrap; }
+.stat-item { display: flex; flex-direction: column; gap: 2px; }
+.stat-label { font-size: 12px; color: var(--xp-gray-500); display: flex; align-items: center; gap: 4px; }
+.stat-value { font-size: 16px; font-weight: 500; color: var(--xp-gray-950); }
+.stat-note  { font-size: 11px; color: var(--xp-gray-400); }

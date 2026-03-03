@@ -1,0 +1,80 @@
+/* ============================================================
+   XP DESIGN SYSTEM — TOKENS
+   ============================================================ */
+:root {
+  /* BRAND */
+  --xp-brand:          #FBC105;
+  --xp-brand-hover:    #FFC709;
+  --xp-brand-light:    #FFE799;
+  --xp-brand-dark:     #E0AD00;
+  --xp-brand-alpha:    rgba(251,193,5,0.16);
+
+  /* NEUTRALS DARK */
+  --xp-black:          #000000;
+  --xp-gray-950:       #121212;
+  --xp-gray-900:       #18191A;
+  --xp-gray-850:       #1F1E1D;
+  --xp-gray-800:       #1F1F1F;
+  --xp-gray-750:       #222222;
+  --xp-gray-700:       #3D3D3D;
+  --xp-gray-600:       #414040;
+  --xp-gray-500:       #666666;
+  --xp-gray-400:       #8E8E8E;
+  --xp-gray-350:       #999999;
+  --xp-gray-300:       #B8B8B8;
+  --xp-gray-200:       #CCCCCC;
+  --xp-gray-100:       #F0F0F0;
+  --xp-gray-50:        #F3F5F7;
+  --xp-gray-warm:      #FAF9F5;
+  --xp-white:          #FFFFFF;
+  --xp-off-white:      #FAFAFA;
+
+  /* SEMANTIC */
+  --xp-success:        #0A9E5A;
+  --xp-success-bg:     #E6F7EE;
+  --xp-danger:         #CC3333;
+  --xp-danger-bg:      #FDEAEA;
+  --xp-warning:        #D77B0A;
+  --xp-warning-bg:     #FFF8E6;
+  --xp-info:           #505AFF;
+  --xp-cyan:           #01819D;
+
+  /* TYPOGRAPHY */
+  --xp-font:           'XP Lighthouse', system-ui, -apple-system, sans-serif;
+  --xp-text-xs:        10px;
+  --xp-text-sm:        12px;
+  --xp-text-base:      14px;
+  --xp-text-md:        16px;
+  --xp-text-lg:        20px;
+  --xp-text-xl:        24px;
+  --xp-text-2xl:       32px;
+  --xp-text-3xl:       40px;
+  --xp-text-4xl:       48px;
+
+  /* SPACING */
+  --xp-space-1:  4px;
+  --xp-space-2:  8px;
+  --xp-space-3:  12px;
+  --xp-space-4:  16px;
+  --xp-space-5:  20px;
+  --xp-space-6:  24px;
+  --xp-space-8:  32px;
+  --xp-space-10: 40px;
+  --xp-space-12: 48px;
+  --xp-space-16: 64px;
+
+  /* RADIUS */
+  --xp-radius-xs:   2px;
+  --xp-radius-sm:   4px;
+  --xp-radius-md:   8px;
+  --xp-radius-lg:   14px;
+  --xp-radius-xl:   24px;
+  --xp-radius-pill: 500px;
+  --xp-radius-full: 50%;
+
+  /* SHADOWS */
+  --xp-shadow-xs: rgba(0,0,0,.08) 0 4px 0 0;
+  --xp-shadow-sm: rgba(5,5,5,.10) 0 1px 10px 0;
+  --xp-shadow-md: rgba(0,0,0,.16) 0 4px 8px 0;
+  --xp-shadow-lg: rgba(0,0,0,.25) -3px 0 15px 0;
+}

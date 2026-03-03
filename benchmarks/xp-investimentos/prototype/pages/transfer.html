@@ -1,0 +1,98 @@
+<header class="xp-header">
+  <div class="xp-header-logo">XP</div>
+  <nav class="xp-header-nav">
+    <a href="#" data-page="dashboard">Minha Conta</a>
+    <a href="#" data-page="extrato">Extrato</a>
+    <a href="#" data-page="carteira">Carteira</a>
+    <a href="#" data-page="fundos">Produtos</a>
+    <a href="#" data-page="transfer">Transferências</a>
+    <a href="#" data-page="ds">Design System</a>
+  </nav>
+  <div class="xp-header-actions">
+    <span class="xp-header-hide">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Esconder
+    </span>
+    <div class="xp-header-user">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Marcio Hideaki
+      <svg style="width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+  </div>
+</header>
+
+<div style="flex:1;">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-shape"></div>
+    <div style="flex:1;z-index:1;">
+      <h1 class="hero-title">Transferências</h1>
+      <p class="hero-sub">Mais agilidade e praticidade.<br>Veja como é simples realizar transferências da sua conta investimento para o seu banco em apenas alguns passos.</p>
+      <div class="hero-actions">
+        <button class="btn btn-dark">TRANSFERIR</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:32px 24px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+
+      <!-- Histórico -->
+      <div>
+        <div class="section-title-accent">
+          <h2>Histórico de transferências</h2>
+        </div>
+        <p style="font-size:14px;color:var(--xp-gray-500);margin-bottom:20px;line-height:1.5;">Acesso rápido para consulta, cancelar transferências agendadas e comprovantes.</p>
+        <button class="btn btn-dark">ACESSAR HISTÓRICO</button>
+      </div>
+
+      <!-- Depositar -->
+      <div>
+        <div class="section-title-accent">
+          <h2>Depositar na conta investimento</h2>
+        </div>
+        <div style="margin-bottom:16px;">
+          <p style="font-size:14px;font-weight:500;color:var(--xp-gray-950);margin-bottom:12px;">Dados para depósito</p>
+          <div class="deposit-grid">
+            <div class="deposit-field"><label>Banco</label><span>102</span></div>
+            <div class="deposit-field"><label>Agência</label><span>0001</span></div>
+            <div class="deposit-field"><label>Conta investimento</label><span>218820-2</span></div>
+            <div class="deposit-field"><label>CPF ou CNPJ do Favorecido</label><span>Insira o seu CPF ou <a href="#" style="color:var(--xp-brand);">CNPJ</a></span></div>
+            <div class="deposit-field"><label>Tipo de Transferência ⚠</label><span>TED para contas de mesma titularidade</span></div>
+            <div class="deposit-field"><label>ISPB (se o banco de origem exigir)</label><span>02.332.886</span></div>
+          </div>
+        </div>
+        <!-- Info card -->
+        <div class="info-card">
+          <div class="info-card-label">ⓘ AVISO IMPORTANTE</div>
+          <p>Os valores para a realização de investimentos devem ser depositados <strong>em conta investimento</strong> mantida na XP Investimentos, <strong>não devendo o cliente</strong>, em hipótese alguma, depositar valores em favor de terceiros.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Importante saber -->
+    <div style="margin-top:48px;">
+      <div class="section-title-accent">
+        <h2>Importante saber</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;">
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:8px;">💳</div>
+          <div style="font-size:14px;font-weight:500;margin-bottom:6px;">Conta investimento</div>
+          <div style="font-size:13px;color:var(--xp-gray-500);">Sua conta é exclusivamente para investimentos. Não é uma conta corrente comum.</div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:8px;">⏱</div>
+          <div style="font-size:14px;font-weight:500;margin-bottom:6px;">Prazo de crédito</div>
+          <div style="font-size:13px;color:var(--xp-gray-500);">TEDs realizadas até 17h são creditadas no mesmo dia. Após esse horário, no próximo dia útil.</div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:8px;">🔒</div>
+          <div style="font-size:14px;font-weight:500;margin-bottom:6px;">Segurança</div>
+          <div style="font-size:13px;color:var(--xp-gray-500);">Nunca forneça seus dados bancários por telefone ou e-mail. A XP nunca solicita isso.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

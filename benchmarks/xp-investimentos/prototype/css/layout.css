@@ -1,0 +1,132 @@
+/* ============================================================
+   XP DESIGN SYSTEM — LAYOUT
+   ============================================================ */
+
+/* ============================================================
+   TOPBAR / HEADER
+   ============================================================ */
+.xp-header {
+  background: var(--xp-gray-900);
+  height: 60px; width: 100%; position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; padding: 0 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.xp-header-logo {
+  width: 36px; height: 36px; background: var(--xp-black);
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  color: var(--xp-white); font-size: 13px; font-weight: 700; margin-right: 32px;
+  flex-shrink: 0;
+}
+.xp-header-nav { display: flex; gap: 4px; align-items: center; flex: 1; }
+.xp-header-nav a {
+  color: var(--xp-white); font-size: 14px; font-weight: 500;
+  padding: 8px 12px; border-radius: 4px; transition: background .15s;
+  white-space: nowrap;
+}
+.xp-header-nav a:hover { background: rgba(255,255,255,.08); }
+.xp-header-nav a.active { color: var(--xp-brand); }
+.xp-header-actions { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.xp-header-user {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--xp-white); font-size: 14px; cursor: pointer;
+}
+.xp-header-icon {
+  width: 20px; height: 20px; fill: none; stroke: var(--xp-gray-300);
+  stroke-width: 1.5; flex-shrink: 0;
+}
+.xp-header-hide {
+  color: var(--xp-gray-350); font-size: 13px; cursor: pointer;
+  display: flex; align-items: center; gap: 4px;
+}
+
+/* ============================================================
+   SUB-NAV
+   ============================================================ */
+.xp-subnav {
+  background: var(--xp-gray-900); display: flex; align-items: center;
+  padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.xp-subnav a {
+  color: var(--xp-gray-300); font-size: 14px; font-weight: 400;
+  padding: 14px 16px; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s; white-space: nowrap;
+}
+.xp-subnav a:hover { color: var(--xp-white); }
+.xp-subnav a.active { color: var(--xp-white); border-bottom-color: var(--xp-brand); }
+
+/* ============================================================
+   PAGE TABS (Início / Carteira / Evolução)
+   ============================================================ */
+.xp-page-tabs {
+  background: var(--xp-black); display: flex; align-items: center;
+  padding: 0 24px; border-bottom: 2px solid var(--xp-gray-100);
+}
+.xp-page-tabs a {
+  color: var(--xp-gray-300); font-size: 13px; font-weight: 500;
+  padding: 16px 20px; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; text-transform: uppercase; letter-spacing: .5px;
+  display: flex; align-items: center; gap: 6px; transition: color .15s;
+}
+.xp-page-tabs a:hover { color: var(--xp-white); }
+.xp-page-tabs a.active { color: var(--xp-white); border-bottom-color: var(--xp-brand); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.xp-footer {
+  background: var(--xp-gray-900); padding: 32px 24px; margin-top: auto;
+}
+.xp-footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 700px; }
+.xp-footer-section h4 { font-size: 14px; font-weight: 700; color: var(--xp-off-white); margin-bottom: 12px; }
+.xp-footer-section p  { font-size: 13px; color: var(--xp-gray-300); line-height: 1.6; }
+.xp-footer-account { display: grid; grid-template-columns: repeat(3, auto); gap: 16px 24px; }
+.xp-footer-field label { font-size: 11px; color: var(--xp-gray-500); display: block; }
+.xp-footer-field span  { font-size: 14px; font-weight: 500; color: var(--xp-white); }
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.page-content { flex: 1; padding: 0 0 40px; }
+.section { padding: 24px; }
+.section-light { background: var(--xp-white); }
+.section-gray  { background: var(--xp-gray-50); }
+.flex  { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-1   { flex: 1; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-4 { gap: 16px; }
+.gap-6 { gap: 24px; }
+.gap-8 { gap: 32px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-6 { margin-bottom: 24px; }
+.mb-8 { margin-bottom: 32px; }
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+.text-sm   { font-size: 12px; }
+.text-base { font-size: 14px; }
+.text-md   { font-size: 16px; }
+.text-lg   { font-size: 20px; }
+.text-xl   { font-size: 24px; }
+.text-2xl  { font-size: 32px; }
+.text-3xl  { font-size: 40px; }
+.fw-400 { font-weight: 400; }
+.fw-500 { font-weight: 500; }
+.fw-700 { font-weight: 700; }
+.text-muted   { color: var(--xp-gray-500); }
+.text-primary { color: var(--xp-gray-950); }
+.text-white   { color: var(--xp-white); }
+.text-brand   { color: var(--xp-brand); }
+.text-danger  { color: var(--xp-danger); }
+.text-success { color: var(--xp-success); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* ============================================================
+   SCREEN CONTAINER
+   ============================================================ */
+#screen-container { min-height: 100vh; display: flex; flex-direction: column; }
