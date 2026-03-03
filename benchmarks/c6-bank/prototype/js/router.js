@@ -8,6 +8,7 @@
   // --- Page Registry ---
   const PAGE_REGISTRY = {
     // Pre-auth pages (full-screen, outside app shell)
+    landing:    { path: 'pages/pre-auth/landing.html',     type: 'pre-auth' },
     login:      { path: 'pages/pre-auth/login.html',      type: 'pre-auth' },
     senha:      { path: 'pages/pre-auth/senha.html',       type: 'pre-auth' },
     codigo:     { path: 'pages/pre-auth/codigo.html',      type: 'pre-auth' },
@@ -94,7 +95,7 @@
 
   // --- Hash Change Listener ---
   window.addEventListener('hashchange', function() {
-    const page = window.location.hash.slice(1) || 'login';
+    const page = window.location.hash.slice(1) || 'landing';
     if (page !== currentPage) {
       navigateTo(page);
     }
@@ -102,7 +103,7 @@
 
   // --- Handle browser back/forward ---
   window.addEventListener('popstate', function() {
-    const page = window.location.hash.slice(1) || 'login';
+    const page = window.location.hash.slice(1) || 'landing';
     if (page !== currentPage) {
       navigateTo(page);
     }
@@ -117,7 +118,7 @@
 
   // --- Initial Load ---
   function init() {
-    const initialPage = window.location.hash.slice(1) || 'login';
+    const initialPage = window.location.hash.slice(1) || 'landing';
     navigateTo(initialPage);
   }
 
