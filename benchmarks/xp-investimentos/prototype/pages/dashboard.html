@@ -1,0 +1,180 @@
+<header class="xp-header">
+  <div class="xp-header-logo">XP</div>
+  <nav class="xp-header-nav">
+    <a href="#" data-page="dashboard">Minha Conta</a>
+    <a href="#" data-page="extrato">Extrato</a>
+    <a href="#" data-page="carteira">Carteira</a>
+    <a href="#" data-page="fundos">Produtos</a>
+    <a href="#" data-page="transfer">Transferências</a>
+    <a href="#" data-page="ds">Design System</a>
+  </nav>
+  <div class="xp-header-actions">
+    <span class="xp-header-hide">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Esconder
+    </span>
+    <div class="xp-header-user">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Marcio Hideaki
+      <svg style="width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+  </div>
+</header>
+
+<!-- Content -->
+<div style="flex:1;background:var(--xp-gray-100);">
+  <div style="max-width:1200px;margin:0 auto;padding:24px;">
+
+    <!-- Info banner -->
+    <div style="background:var(--xp-gray-100);border:1px solid var(--xp-gray-200);border-radius:var(--xp-radius-md);padding:16px 20px;margin-bottom:24px;">
+      <div style="font-size:15px;font-weight:500;color:var(--xp-gray-950);margin-bottom:8px;">Sua posição padrão está a mercado</div>
+      <div style="font-size:13px;color:var(--xp-gray-500);margin-bottom:14px;line-height:1.5;">
+        Posição a mercado é uma estimativa de quanto os ativos valeriam caso fossem resgatados antes do vencimento.
+        Caso queira alterar o seu padrão de visualização para <strong style="color:var(--xp-gray-950);">Posição na taxa de compra ("na curva")</strong> acesse:
+        <a href="#" style="color:var(--xp-gray-950);font-weight:500;display:inline-flex;align-items:center;gap:4px;"> Mudar posição padrão →</a>
+      </div>
+      <div class="xp-radio-group">
+        <label class="xp-radio"><input type="radio" name="posicao" checked> Posição a mercado (D-1) ⓘ</label>
+        <label class="xp-radio"><input type="radio" name="posicao"> Posição na taxa de compra ("na curva") ⓘ</label>
+      </div>
+    </div>
+
+    <!-- Patrimônio -->
+    <div class="card-section mb-6">
+      <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+        <!-- Donut -->
+        <div class="donut-wrap">
+          <div class="donut">
+            <div class="donut-inner">
+              <div class="donut-label">Total<br>investido</div>
+              <div class="donut-val text-muted">–</div>
+            </div>
+          </div>
+        </div>
+        <!-- Values -->
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:12px;color:var(--xp-gray-500);margin-bottom:2px;">Marcio Hideaki Muller, este é o seu patrimônio</div>
+          <div style="font-size:28px;font-weight:500;color:var(--xp-gray-950);margin-bottom:2px;">R$ 0,00</div>
+          <div style="font-size:11px;color:var(--xp-gray-400);margin-bottom:16px;">Atualizado em 01/03/2026, 04:31</div>
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-label">Saldo disponível</div>
+              <div class="stat-value">R$ 0,00</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Total investido</div>
+              <div class="stat-value">R$ 0,00</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Saldo projetado ↗</div>
+              <div class="stat-value">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--xp-gray-100);">
+        <a href="#" onclick="XPRouter.navigateTo('extrato');return false;" style="font-size:14px;font-weight:500;color:var(--xp-gray-950);display:inline-flex;align-items:center;gap:6px;">Consulte o extrato completo da sua conta →</a>
+      </div>
+    </div>
+
+    <!-- Performance -->
+    <div style="font-size:18px;font-weight:500;color:var(--xp-gray-950);margin-bottom:6px;">Performance da sua carteira e recomendado para você</div>
+    <div style="font-size:14px;color:var(--xp-gray-500);margin-bottom:16px;">Acompanhe a performance da sua carteira e também as nossas recomendações.</div>
+
+    <div class="card-section mb-6">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div style="font-size:15px;font-weight:500;">Performance da sua carteira</div>
+        <button style="background:none;border:none;font-size:18px;color:var(--xp-gray-400);cursor:pointer;">···</button>
+      </div>
+      <!-- Chart SVG -->
+      <div style="display:flex;gap:16px;">
+        <div style="flex:1;">
+          <svg viewBox="0 0 600 140" width="100%" height="140" style="overflow:visible;">
+            <line x1="0" y1="70" x2="600" y2="70" stroke="#F0F0F0" stroke-width="1"/>
+            <line x1="0" y1="35" x2="600" y2="35" stroke="#F0F0F0" stroke-width="1"/>
+            <line x1="0" y1="105" x2="600" y2="105" stroke="#F0F0F0" stroke-width="1"/>
+            <line x1="0" y1="0" x2="600" y2="0" stroke="#F0F0F0" stroke-width="1"/>
+            <text x="0" y="72" font-size="9" fill="#999">0%</text>
+            <text x="0" y="107" font-size="9" fill="#999">-100%</text>
+            <!-- CDI line (green) -->
+            <polyline points="0,68 100,67 200,66 300,67 400,66 500,65 600,65" fill="none" stroke="#0A9E5A" stroke-width="2"/>
+            <!-- Carteira line (yellow) - with dip -->
+            <polyline points="0,68 80,65 120,30 160,90 200,95 300,100 400,105 500,108 600,110" fill="none" stroke="#FBC105" stroke-width="2"/>
+            <text x="60" y="130" font-size="9" fill="#999">18/04/2025</text>
+            <text x="180" y="130" font-size="9" fill="#999">15/06/2025</text>
+            <text x="300" y="130" font-size="9" fill="#999">12/08/2025</text>
+            <text x="420" y="130" font-size="9" fill="#999">09/10/2025</text>
+            <text x="530" y="130" font-size="9" fill="#999">01/02/2026</text>
+          </svg>
+          <div class="chart-legend" style="margin-top:8px;">
+            <span><span class="chart-legend-dot" style="background:var(--xp-brand)"></span> Carteira</span>
+            <span><span class="chart-legend-dot" style="background:var(--xp-success)"></span> CDI</span>
+          </div>
+        </div>
+        <div style="min-width:160px;font-size:12px;display:flex;flex-direction:column;gap:6px;padding-top:8px;">
+          <div style="font-weight:500;font-size:13px;">Rendimento</div>
+          <div class="text-danger fw-500">-R$ 16.722,16</div>
+          <div style="font-weight:500;font-size:13px;margin-top:4px;">Rentabilidade</div>
+          <div class="text-danger fw-500">-95,46%</div>
+          <div style="font-weight:500;font-size:13px;margin-top:4px;">Rentabilidade CDI</div>
+          <div class="text-danger fw-500">-921,78%</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;text-align:right;">
+        <a href="#" style="font-size:14px;font-weight:500;color:var(--xp-gray-950);display:inline-flex;align-items:center;gap:4px;">Visualizar Evolução completa →</a>
+      </div>
+    </div>
+
+    <!-- Risk Profile -->
+    <div class="risk-profile mb-6">
+      <div class="section-dot">ⓘ</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:500;color:var(--xp-gray-950);margin-bottom:4px;">Sua carteira está quase lá!</div>
+        <div style="font-size:13px;color:var(--xp-gray-500);">Você está abaixo do risco que imaginamos ser o ideal para sua política <strong>Moderada</strong> (até 25 pts).</div>
+      </div>
+      <div class="risk-values">
+        <div class="stat-item">
+          <div class="stat-label">Risco recomendado</div>
+          <div class="stat-value">20 pts</div>
+        </div>
+        <div class="risk-swap">⇄</div>
+        <div class="stat-item">
+          <div class="stat-label">Risco atual</div>
+          <div class="stat-value">1 pts</div>
+        </div>
+      </div>
+      <div class="risk-bar-wrap">
+        <div class="risk-bar"><div class="risk-bar-fill"></div></div>
+        <div class="risk-bar-labels">
+          <span>Moderada</span><span>Agressivo</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="xp-footer">
+  <div style="max-width:1200px;margin:0 auto;" class="xp-footer-grid">
+    <div class="xp-footer-section">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div style="width:36px;height:36px;background:var(--xp-gray-700);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:12px;">XP</div>
+        <h4 style="margin:0;">Sua conta XP</h4>
+      </div>
+      <div class="xp-footer-account">
+        <div class="xp-footer-field"><label>Banco</label><span>102</span></div>
+        <div class="xp-footer-field"><label>Agência</label><span>0001</span></div>
+        <div class="xp-footer-field"><label>Conta</label><span>218820 - 2</span></div>
+      </div>
+    </div>
+    <div class="xp-footer-section">
+      <h4>Fale conosco</h4>
+      <p>Autoatendimento via WhatsApp<br>
+      <strong style="color:var(--xp-white);">+55 11 4935 - 2720</strong></p>
+      <p style="margin-top:8px;">Para clientes no exterior<br>
+      <strong style="color:var(--xp-white);">+55 11 4935 - 2701</strong></p>
+    </div>
+  </div>
+</div>

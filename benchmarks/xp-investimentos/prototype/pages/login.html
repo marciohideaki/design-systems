@@ -1,0 +1,54 @@
+<div style="background:var(--xp-gray-900);min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+
+<header class="xp-header" style="position:fixed;top:0;left:0;right:0;">
+  <div class="xp-header-logo">XP</div>
+  <nav class="xp-header-nav">
+    <a href="#" data-page="dashboard">Minha Conta</a>
+    <a href="#" data-page="extrato">Extrato</a>
+    <a href="#" data-page="carteira">Carteira</a>
+    <a href="#" data-page="fundos">Produtos</a>
+    <a href="#" data-page="transfer">Transferências</a>
+    <a href="#" data-page="ds">Design System</a>
+  </nav>
+  <div class="xp-header-actions">
+    <span class="xp-header-hide">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Esconder
+    </span>
+    <div class="xp-header-user">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Marcio Hideaki
+      <svg style="width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+  </div>
+</header>
+
+  <div style="background:var(--xp-white);border-radius:3px;padding:48px 80px;width:480px;margin-top:60px;box-shadow:0 8px 32px rgba(0,0,0,.3);">
+    <div style="text-align:center;margin-bottom:28px;">
+      <div style="width:48px;height:48px;background:var(--xp-gray-950);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px;margin-bottom:16px;">XP</div>
+      <div style="font-size:20px;font-weight:500;color:var(--xp-gray-950);">Boas-vindas!</div>
+    </div>
+    <div class="xp-radio-group" style="justify-content:center;margin-bottom:24px;">
+      <label class="xp-radio"><input type="radio" name="tipo" checked> Pessoa Física</label>
+      <label class="xp-radio"><input type="radio" name="tipo"> Pessoa Jurídica</label>
+    </div>
+    <div style="position:relative;margin-bottom:20px;">
+      <div style="background:var(--xp-gray-100);border-bottom:2px solid var(--xp-gray-200);padding:18px 16px 8px;font-size:16px;color:var(--xp-gray-400);">
+        Número da conta ou CPF
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+      <a href="#" style="font-size:13px;color:var(--xp-gray-950);display:flex;align-items:center;gap:4px;font-weight:500;">Esqueci minha conta →</a>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--xp-gray-950);">
+        Lembrar dados
+        <label class="xp-toggle"><input type="checkbox"><span class="xp-toggle-slider"></span></label>
+      </div>
+    </div>
+    <button class="btn btn-disabled" style="width:100%;margin-bottom:12px;border-radius:0;" onclick="XPRouter.navigateTo('dashboard')">Continuar para senha</button>
+    <button class="btn" style="width:100%;border-radius:0;background:var(--xp-gray-200);color:var(--xp-gray-500);padding:12px 24px;font-size:15px;">Bloquear acessos</button>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="#" style="font-size:14px;color:var(--xp-gray-950);font-weight:500;">Ainda não sou cliente →</a>
+    </div>
+  </div>
+</div>

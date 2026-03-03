@@ -1,0 +1,97 @@
+<header class="xp-header">
+  <div class="xp-header-logo">XP</div>
+  <nav class="xp-header-nav">
+    <a href="#" data-page="dashboard">Minha Conta</a>
+    <a href="#" data-page="extrato">Extrato</a>
+    <a href="#" data-page="carteira">Carteira</a>
+    <a href="#" data-page="fundos">Produtos</a>
+    <a href="#" data-page="transfer">Transferências</a>
+    <a href="#" data-page="ds">Design System</a>
+  </nav>
+  <div class="xp-header-actions">
+    <span class="xp-header-hide">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Esconder
+    </span>
+    <div class="xp-header-user">
+      <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Marcio Hideaki
+      <svg style="width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <svg class="xp-header-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+  </div>
+</header>
+
+<div style="flex:1;background:var(--xp-gray-100);">
+  <div style="max-width:1200px;margin:0 auto;padding:24px;">
+
+    <!-- Patrimônio summary -->
+    <div class="card-section mb-6">
+      <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+        <div class="donut-wrap">
+          <div class="donut"><div class="donut-inner"><div class="donut-label">Total<br>investido</div><div class="donut-val text-muted">–</div></div></div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:12px;color:var(--xp-gray-500);margin-bottom:2px;">Marcio Hideaki Muller, este é o seu patrimônio</div>
+          <div style="font-size:28px;font-weight:500;margin-bottom:12px;">R$ 0,00</div>
+          <div class="stat-row">
+            <div class="stat-item"><div class="stat-label">Saldo disponível</div><div class="stat-value">R$ 0,00</div></div>
+            <div class="stat-item"><div class="stat-label">Total investido</div><div class="stat-value">R$ 0,00</div></div>
+            <div class="stat-item"><div class="stat-label">Saldo projetado</div><div class="stat-value">R$ 0,00</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub tabs -->
+    <div style="background:var(--xp-white);border-radius:var(--xp-radius-md) var(--xp-radius-md) 0 0;display:flex;border-bottom:2px solid var(--xp-gray-100);">
+      <div class="type-tab">SUA CARTEIRA</div>
+      <div class="type-tab active">SEU HISTÓRICO</div>
+    </div>
+
+    <!-- Histórico content -->
+    <div style="background:var(--xp-white);padding:24px;border-radius:0 0 var(--xp-radius-md) var(--xp-radius-md);box-shadow:var(--xp-shadow-sm);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div class="section-dot">📅</div>
+        <div style="font-size:18px;font-weight:500;">Seu histórico</div>
+      </div>
+      <div style="font-size:14px;color:var(--xp-gray-500);margin-bottom:20px;">Veja seu histórico de investimentos.</div>
+
+      <select class="xp-select" style="max-width:340px;margin-bottom:20px;">
+        <option>Escolha o período para visualizar seu histórico</option>
+        <option>Últimos 30 dias</option>
+        <option>Últimos 3 meses</option>
+        <option>Últimos 6 meses</option>
+        <option>Último ano</option>
+      </select>
+
+      <!-- Alert warning -->
+      <div class="alert alert-warning" style="max-width:600px;">
+        <span>⚠</span>
+        <span>Você não possui histórico no período selecionado.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="xp-footer">
+  <div style="max-width:1200px;margin:0 auto;" class="xp-footer-grid">
+    <div class="xp-footer-section">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div style="width:36px;height:36px;background:var(--xp-gray-700);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:12px;">XP</div>
+        <h4 style="margin:0;">Sua conta XP</h4>
+      </div>
+      <div class="xp-footer-account">
+        <div class="xp-footer-field"><label>Banco</label><span>102</span></div>
+        <div class="xp-footer-field"><label>Agência</label><span>0001</span></div>
+        <div class="xp-footer-field"><label>Conta</label><span>218820 - 2</span></div>
+      </div>
+    </div>
+    <div class="xp-footer-section">
+      <h4>Fale conosco</h4>
+      <p>Autoatendimento via WhatsApp<br><strong style="color:var(--xp-white);">+55 11 4935 - 2720</strong></p>
+      <p style="margin-top:8px;">Celular roubado ou perdido?<br><strong style="color:var(--xp-white);">0800-880-3710</strong></p>
+    </div>
+  </div>
+</div>
