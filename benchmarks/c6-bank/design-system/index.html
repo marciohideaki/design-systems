@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C6 Bank WebBanking - Design System</title>
+  <style>
+    /* DESIGN TOKENS */
+    :root {
+      --c6-black: #000000;
+      --c6-gray-950: #121214;
+      --c6-gray-900: #1a1a1e;
+      --c6-gray-850: #202024;
+      --c6-gray-800: #29292e;
+      --c6-gray-700: #3a3a40;
+      --c6-gray-600: #505059;
+      --c6-gray-500: #71717a;
+      --c6-gray-400: #a1a1aa;
+      --c6-gray-300: #d4d4d8;
+      --c6-gray-200: #e4e4e7;
+      --c6-gray-100: #f0f0f2;
+      --c6-gray-50: #f7f7f8;
+      --c6-white: #ffffff;
+      --c6-blue-600: #1a73e8;
+      --c6-blue-500: #2563eb;
+      --c6-blue-400: #3b82f6;
+      --c6-blue-100: #dbeafe;
+      --c6-yellow-500: #eab308;
+      --c6-yellow-400: #facc15;
+      --c6-yellow-300: #fde047;
+      --c6-green-500: #22c55e;
+      --c6-green-400: #4ade80;
+      --c6-red-600: #dc2626;
+      --c6-red-500: #ef4444;
+      --c6-card-red: #c62828;
+      --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-size-xs: 0.75rem; --font-size-sm: 0.8125rem; --font-size-base: 0.875rem;
+      --font-size-md: 1rem; --font-size-lg: 1.25rem; --font-size-xl: 1.5rem; --font-size-2xl: 2rem;
+      --font-weight-regular: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700;
+      --line-height-tight: 1.25; --line-height-normal: 1.5; --line-height-relaxed: 1.75;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+      --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05); --shadow-md: 0 2px 8px rgba(0,0,0,0.08); --shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
+      --border-color: var(--c6-gray-200); --border-color-strong: var(--c6-gray-300); --border-width: 1px;
+      --transition-fast: 150ms ease; --transition-normal: 250ms ease;
+      --sidebar-bg: var(--c6-gray-900); --sidebar-text: var(--c6-gray-400); --sidebar-text-active: var(--c6-white);
+      --sidebar-hover: var(--c6-gray-800); --sidebar-active-border: var(--c6-blue-500); --sidebar-width: 200px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-family); font-size: var(--font-size-base); color: var(--c6-gray-900); background: var(--c6-gray-50); line-height: var(--line-height-normal); }
+    .ds-page { max-width: 1200px; margin: 0 auto; padding: var(--space-8); }
+    .ds-header { text-align: center; padding: var(--space-12) 0; border-bottom: 2px solid var(--c6-gray-200); margin-bottom: var(--space-12); }
+    .ds-header h1 { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: var(--c6-gray-950); margin-bottom: var(--space-2); }
+    .ds-header p { color: var(--c6-gray-500); font-size: var(--font-size-md); }
+    .ds-section { margin-bottom: var(--space-12); }
+    .ds-section-title { font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--c6-gray-950); margin-bottom: var(--space-2); padding-bottom: var(--space-2); border-bottom: 2px solid var(--c6-gray-900); display: inline-block; }
+    .ds-section-desc { color: var(--c6-gray-500); margin-bottom: var(--space-6); font-size: var(--font-size-base); }
+    .ds-subsection { margin-bottom: var(--space-8); }
+    .ds-subsection-title { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--c6-gray-800); margin-bottom: var(--space-4); }
+    .ds-showcase { background: var(--c6-white); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-4); }
+    .ds-showcase--dark { background: var(--c6-gray-900); }
+    .ds-flex { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }
+    .ds-code { background: var(--c6-gray-100); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); font-family: 'Courier New', monospace; font-size: var(--font-size-xs); color: var(--c6-gray-700); }
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3); }
+    .color-swatch { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-color); }
+    .color-swatch__preview { height: 64px; width: 100%; }
+    .color-swatch__info { padding: var(--space-2) var(--space-3); background: var(--c6-white); }
+    .color-swatch__name { font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: var(--c6-gray-900); }
+    .color-swatch__value { font-size: var(--font-size-xs); color: var(--c6-gray-500); font-family: monospace; }
+    .type-sample { margin-bottom: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--c6-gray-100); }
+    .type-sample:last-child { border-bottom: none; }
+    .type-meta { font-size: var(--font-size-xs); color: var(--c6-gray-400); font-family: monospace; margin-top: var(--space-1); }
+    /* Component Styles */
+    .c6-sidebar { width: var(--sidebar-width); background: var(--sidebar-bg); color: var(--sidebar-text); padding: var(--space-4) 0; border-radius: var(--radius-lg); min-height: 480px; display: flex; flex-direction: column; }
+    .c6-sidebar__header { padding: var(--space-3) var(--space-4); display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+    .c6-sidebar__user-name { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--c6-white); }
+    .c6-sidebar__account { padding: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
+    .c6-sidebar__account-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--font-size-xs); color: var(--c6-white); }
+    .c6-sidebar__account-badge .dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--c6-green-500); }
+    .c6-sidebar__balance-toggle { font-size: var(--font-size-xs); color: var(--c6-blue-400); cursor: pointer; padding: 0 var(--space-4); margin-bottom: var(--space-4); border: none; background: none; }
+    .c6-sidebar__nav { flex: 1; }
+    .c6-sidebar__nav-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); color: var(--sidebar-text); text-decoration: none; font-size: var(--font-size-sm); transition: background var(--transition-fast), color var(--transition-fast); cursor: pointer; border-left: 3px solid transparent; position: relative; }
+    .c6-sidebar__nav-item:hover { background: var(--sidebar-hover); color: var(--sidebar-text-active); }
+    .c6-sidebar__nav-item--active { background: var(--sidebar-hover); color: var(--sidebar-text-active); border-left-color: var(--sidebar-active-border); }
+    .c6-sidebar__nav-item .nav-icon { width: 18px; height: 18px; opacity: 0.7; }
+    .c6-sidebar__nav-item--active .nav-icon { opacity: 1; }
+    .c6-sidebar__nav-item .badge { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--c6-blue-500); margin-left: auto; }
+    .c6-sidebar__nav-item .chevron { margin-left: auto; font-size: var(--font-size-xs); opacity: 0.5; }
+    .c6-sidebar__footer { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--c6-gray-800); margin-top: auto; }
+    .c6-sidebar__collapse-btn { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm); color: var(--sidebar-text); background: none; border: none; cursor: pointer; padding: var(--space-2) 0; }
+    /* Buttons */
+    .c6-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); font-family: var(--font-family); cursor: pointer; transition: all var(--transition-fast); border: var(--border-width) solid transparent; text-decoration: none; line-height: var(--line-height-tight); }
+    .c6-btn--primary { background: var(--c6-yellow-500); color: var(--c6-gray-950); border-color: var(--c6-yellow-500); }
+    .c6-btn--primary:hover { background: var(--c6-yellow-400); }
+    .c6-btn--secondary { background: transparent; color: var(--c6-gray-900); border-color: var(--border-color-strong); }
+    .c6-btn--secondary:hover { background: var(--c6-gray-50); }
+    .c6-btn--ghost { background: transparent; color: var(--c6-blue-500); border-color: transparent; padding: var(--space-1) var(--space-2); }
+    .c6-btn--ghost:hover { background: var(--c6-blue-100); }
+    .c6-btn--dark { background: var(--c6-gray-800); color: var(--c6-white); border-color: var(--c6-gray-700); }
+    .c6-btn--dark:hover { background: var(--c6-gray-700); }
+    .c6-btn--sm { padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); }
+    .c6-btn--lg { padding: var(--space-3) var(--space-6); font-size: var(--font-size-md); }
+    /* Inputs */
+    .c6-input-group { display: flex; flex-direction: column; gap: var(--space-1); }
+    .c6-input-label { font-size: var(--font-size-xs); color: var(--c6-gray-500); font-weight: var(--font-weight-medium); }
+    .c6-input { border: var(--border-width) solid var(--border-color-strong); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--font-size-base); font-family: var(--font-family); color: var(--c6-gray-900); background: var(--c6-white); outline: none; width: 100%; }
+    .c6-input:focus { border-color: var(--c6-blue-500); }
+    .c6-input--currency { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+    .c6-textarea { border: var(--border-width) solid var(--border-color-strong); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--font-size-base); font-family: var(--font-family); color: var(--c6-gray-900); background: var(--c6-white); outline: none; resize: vertical; min-height: 80px; width: 100%; }
+    /* Tabs */
+    .c6-tabs { display: flex; border-bottom: 2px solid var(--c6-gray-200); }
+    .c6-tab { padding: var(--space-3) var(--space-6); font-size: var(--font-size-base); font-weight: var(--font-weight-medium); color: var(--c6-gray-500); background: none; border: none; cursor: pointer; position: relative; font-family: var(--font-family); }
+    .c6-tab--active { color: var(--c6-gray-900); font-weight: var(--font-weight-semibold); }
+    .c6-tab--active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: var(--c6-gray-900); }
+    .c6-pill-tabs { display: flex; gap: var(--space-2); }
+    .c6-pill-tab { padding: var(--space-2) var(--space-4); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--c6-gray-600); background: var(--c6-gray-100); border: var(--border-width) solid var(--border-color); border-radius: var(--radius-full); cursor: pointer; font-family: var(--font-family); }
+    .c6-pill-tab--active { background: var(--c6-gray-900); color: var(--c6-white); border-color: var(--c6-gray-900); }
+    .c6-currency-tabs { display: flex; gap: var(--space-6); justify-content: center; padding: var(--space-4) 0; }
+    .c6-currency-tab { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); cursor: pointer; background: none; border: none; font-family: var(--font-family); padding: var(--space-2); }
+    .c6-currency-tab__icon { width: 24px; height: 24px; border-radius: var(--radius-full); border: 2px solid var(--c6-gray-300); display: flex; align-items: center; justify-content: center; font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+    .c6-currency-tab__icon--green { border-color: var(--c6-green-500); color: var(--c6-green-500); }
+    .c6-currency-tab__label { font-size: var(--font-size-xs); color: var(--c6-gray-500); }
+    .c6-currency-tab--active .c6-currency-tab__label { color: var(--c6-gray-900); font-weight: var(--font-weight-semibold); }
+    /* Toggle */
+    .c6-toggle-group { display: inline-flex; border: var(--border-width) solid var(--border-color-strong); border-radius: var(--radius-md); overflow: hidden; }
+    .c6-toggle-btn { padding: var(--space-2) var(--space-4); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); background: var(--c6-white); border: none; cursor: pointer; color: var(--c6-gray-600); font-family: var(--font-family); }
+    .c6-toggle-btn + .c6-toggle-btn { border-left: var(--border-width) solid var(--border-color-strong); }
+    .c6-toggle-btn--active { background: var(--c6-gray-900); color: var(--c6-white); }
+    /* Stepper */
+    .c6-stepper { display: flex; align-items: center; padding: var(--space-4) var(--space-8); background: var(--c6-gray-50); border-radius: var(--radius-md); }
+    .c6-stepper__step { display: flex; align-items: center; flex: 1; }
+    .c6-stepper__dot { width: 12px; height: 12px; border-radius: var(--radius-full); background: var(--c6-gray-300); z-index: 1; flex-shrink: 0; }
+    .c6-stepper__dot--active { background: var(--c6-green-500); }
+    .c6-stepper__dot--current { background: var(--c6-blue-500); box-shadow: 0 0 0 3px var(--c6-blue-100); }
+    .c6-stepper__line { flex: 1; height: 3px; background: var(--c6-gray-300); }
+    .c6-stepper__line--completed { background: var(--c6-green-500); }
+    .c6-stepper__label { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--c6-gray-500); margin-left: var(--space-3); white-space: nowrap; }
+    .c6-stepper__label--active { color: var(--c6-gray-900); font-weight: var(--font-weight-semibold); }
+    /* Chips */
+    .c6-chip { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); cursor: pointer; border: var(--border-width) solid var(--border-color); background: var(--c6-white); color: var(--c6-gray-700); font-family: var(--font-family); }
+    .c6-chip--active { background: var(--c6-gray-900); color: var(--c6-white); border-color: var(--c6-gray-900); }
+    /* Avatar */
+    .c6-avatar { width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--c6-gray-200); display: flex; align-items: center; justify-content: center; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--c6-gray-600); flex-shrink: 0; }
+    .c6-avatar--sm { width: 32px; height: 32px; font-size: var(--font-size-xs); }
+    .c6-avatar--lg { width: 48px; height: 48px; font-size: var(--font-size-md); }
+    /* Cards */
+    .c6-card { background: var(--c6-white); border: var(--border-width) solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-6); }
+    .c6-balance-card { background: var(--c6-white); border: var(--border-width) solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+    .c6-balance-card__label { font-size: var(--font-size-xs); color: var(--c6-gray-500); }
+    .c6-balance-card__value { font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); color: var(--c6-gray-900); }
+    .c6-credit-card { background: var(--c6-card-red); border-radius: var(--radius-lg); padding: var(--space-5); color: var(--c6-white); display: flex; align-items: center; gap: var(--space-4); min-height: 80px; }
+    .c6-credit-card__chip { width: 40px; height: 40px; background: rgba(255,255,255,0.15); border-radius: var(--radius-md); }
+    .c6-credit-card__info { flex: 1; }
+    .c6-credit-card__label { font-size: var(--font-size-xs); opacity: 0.8; }
+    .c6-credit-card__number { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); letter-spacing: 1px; }
+    /* Summary */
+    .c6-summary { width: 100%; }
+    .c6-summary__row { display: flex; justify-content: space-between; padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--c6-gray-100); }
+    .c6-summary__row:last-child { border-bottom: none; }
+    .c6-summary__label { font-size: var(--font-size-sm); color: var(--c6-gray-700); }
+    .c6-summary__value { font-size: var(--font-size-sm); color: var(--c6-gray-900); font-weight: var(--font-weight-semibold); }
+    /* Info Row */
+    .c6-info-row { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-2) 0; }
+    .c6-info-row__key { font-size: var(--font-size-sm); color: var(--c6-gray-600); }
+    .c6-info-row__value { font-size: var(--font-size-sm); color: var(--c6-gray-900); font-weight: var(--font-weight-medium); }
+    /* Badge */
+    .c6-badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); }
+    .c6-badge--default { background: var(--c6-gray-100); color: var(--c6-gray-700); }
+    .c6-badge--success { background: #dcfce7; color: #166534; }
+    .c6-badge--warning { background: #fef9c3; color: #854d0e; }
+    .c6-badge--info { background: var(--c6-blue-100); color: var(--c6-blue-600); }
+    .c6-badge--danger { background: #fecaca; color: #991b1b; }
+    /* Empty State */
+    .c6-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-12) var(--space-8); text-align: center; }
+    .c6-empty-state__icon { width: 48px; height: 48px; color: var(--c6-gray-300); margin-bottom: var(--space-4); }
+    .c6-empty-state__title { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); color: var(--c6-gray-900); margin-bottom: var(--space-2); }
+    .c6-empty-state__desc { font-size: var(--font-size-sm); color: var(--c6-gray-500); max-width: 360px; }
+    /* Search */
+    .c6-search { display: flex; align-items: center; background: var(--c6-white); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); gap: var(--space-3); width: 100%; }
+    .c6-search:focus-within { border-color: var(--c6-blue-500); }
+    .c6-search__input { border: none; outline: none; flex: 1; font-size: var(--font-size-base); color: var(--c6-gray-900); background: transparent; }
+    .c6-search__input::placeholder { color: var(--c6-gray-400); }
+    /* Link */
+    .c6-link { color: var(--c6-blue-500); text-decoration: none; font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); cursor: pointer; }
+    .c6-link:hover { color: var(--c6-blue-600); text-decoration: underline; }
+    /* Divider */
+    .c6-divider { height: 1px; background: var(--c6-gray-200); border: none; margin: var(--space-4) 0; }
+    /* Layout */
+    .c6-layout { display: flex; min-height: 400px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); }
+    .c6-layout__main { flex: 1; background: var(--c6-white); padding: var(--space-6); }
+    .c6-layout__aside { width: 280px; background: var(--c6-gray-50); border-left: 1px solid var(--border-color); padding: var(--space-6); flex-shrink: 0; }
+    /* List Item */
+    .c6-list-item { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); border: var(--border-width) solid var(--border-color); border-radius: var(--radius-md); cursor: pointer; }
+    .c6-list-item:hover { background: var(--c6-gray-50); }
+    .c6-list-item__content { flex: 1; }
+    .c6-list-item__title { font-size: var(--font-size-base); font-weight: var(--font-weight-medium); color: var(--c6-gray-900); }
+    .c6-list-item__subtitle { font-size: var(--font-size-xs); color: var(--c6-gray-500); }
+    .code-block { background: var(--c6-gray-900); color: var(--c6-green-400); padding: var(--space-6); border-radius: var(--radius-lg); font-family: 'Courier New', monospace; font-size: var(--font-size-xs); overflow-x: auto; white-space: pre; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="ds-page">
+    <header class="ds-header">
+      <h1>C6 Bank WebBanking</h1>
+      <p>Design System &mdash; Tokens, Componentes e Padroes</p>
+    </header>
+
+    <!-- 1. CORES -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">1. Cores</h2>
+      <p class="ds-section-desc">Paleta de cores extraida da interface do WebBanking C6.</p>
+      <div class="ds-subsection">
+        <h3 class="ds-subsection-title">Neutros</h3>
+        <div class="color-grid">
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#000000"></div><div class="color-swatch__info"><div class="color-swatch__name">Black</div><div class="color-swatch__value">#000000</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#121214"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 950</div><div class="color-swatch__value">#121214</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#1a1a1e"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 900</div><div class="color-swatch__value">#1a1a1e</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#202024"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 850</div><div class="color-swatch__value">#202024</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#29292e"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 800</div><div class="color-swatch__value">#29292e</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#3a3a40"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 700</div><div class="color-swatch__value">#3a3a40</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#505059"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 600</div><div class="color-swatch__value">#505059</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#71717a"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 500</div><div class="color-swatch__value">#71717a</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#a1a1aa"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 400</div><div class="color-swatch__value">#a1a1aa</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#d4d4d8"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 300</div><div class="color-swatch__value">#d4d4d8</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#e4e4e7"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 200</div><div class="color-swatch__value">#e4e4e7</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#f0f0f2"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 100</div><div class="color-swatch__value">#f0f0f2</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#f7f7f8;border-bottom:1px solid #e4e4e7"></div><div class="color-swatch__info"><div class="color-swatch__name">Gray 50</div><div class="color-swatch__value">#f7f7f8</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#ffffff;border-bottom:1px solid #e4e4e7"></div><div class="color-swatch__info"><div class="color-swatch__name">White</div><div class="color-swatch__value">#ffffff</div></div></div>
+        </div>
+      </div>
+      <div class="ds-subsection">
+        <h3 class="ds-subsection-title">Primaria (Blue) &mdash; Links, estados ativos</h3>
+        <div class="color-grid">
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#1a73e8"></div><div class="color-swatch__info"><div class="color-swatch__name">Blue 600</div><div class="color-swatch__value">#1a73e8</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#2563eb"></div><div class="color-swatch__info"><div class="color-swatch__name">Blue 500</div><div class="color-swatch__value">#2563eb</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#3b82f6"></div><div class="color-swatch__info"><div class="color-swatch__name">Blue 400</div><div class="color-swatch__value">#3b82f6</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#dbeafe"></div><div class="color-swatch__info"><div class="color-swatch__name">Blue 100</div><div class="color-swatch__value">#dbeafe</div></div></div>
+        </div>
+      </div>
+      <div class="ds-subsection">
+        <h3 class="ds-subsection-title">Accent (Yellow) &mdash; CTAs primarios</h3>
+        <div class="color-grid">
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#eab308"></div><div class="color-swatch__info"><div class="color-swatch__name">Yellow 500</div><div class="color-swatch__value">#eab308</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#facc15"></div><div class="color-swatch__info"><div class="color-swatch__name">Yellow 400</div><div class="color-swatch__value">#facc15</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#fde047"></div><div class="color-swatch__info"><div class="color-swatch__name">Yellow 300</div><div class="color-swatch__value">#fde047</div></div></div>
+        </div>
+      </div>
+      <div class="ds-subsection">
+        <h3 class="ds-subsection-title">Status</h3>
+        <div class="color-grid">
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#22c55e"></div><div class="color-swatch__info"><div class="color-swatch__name">Green 500</div><div class="color-swatch__value">#22c55e</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#dc2626"></div><div class="color-swatch__info"><div class="color-swatch__name">Red 600</div><div class="color-swatch__value">#dc2626</div></div></div>
+          <div class="color-swatch"><div class="color-swatch__preview" style="background:#c62828"></div><div class="color-swatch__info"><div class="color-swatch__name">Card Red</div><div class="color-swatch__value">#c62828</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TIPOGRAFIA -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">2. Tipografia</h2>
+      <p class="ds-section-desc">Sistema tipografico sans-serif com hierarquia clara.</p>
+      <div class="ds-showcase">
+        <div class="type-sample"><div style="font-size:2rem;font-weight:700">Titulo Principal</div><div class="type-meta">--font-size-2xl: 2rem (32px) / --font-weight-bold: 700</div></div>
+        <div class="type-sample"><div style="font-size:1.5rem;font-weight:700">Titulo de Pagina</div><div class="type-meta">--font-size-xl: 1.5rem (24px) / --font-weight-bold: 700</div></div>
+        <div class="type-sample"><div style="font-size:1.25rem;font-weight:600">Subtitulo / Secao</div><div class="type-meta">--font-size-lg: 1.25rem (20px) / --font-weight-semibold: 600</div></div>
+        <div class="type-sample"><div style="font-size:1rem;font-weight:600">Titulo de Card</div><div class="type-meta">--font-size-md: 1rem (16px) / --font-weight-semibold: 600</div></div>
+        <div class="type-sample"><div style="font-size:0.875rem;font-weight:400">Corpo de texto padrao usado em paragrafos e conteudo geral.</div><div class="type-meta">--font-size-base: 0.875rem (14px) / --font-weight-regular: 400</div></div>
+        <div class="type-sample"><div style="font-size:0.8125rem;font-weight:500">Item de navegacao / labels</div><div class="type-meta">--font-size-sm: 0.8125rem (13px) / --font-weight-medium: 500</div></div>
+        <div class="type-sample"><div style="font-size:0.75rem;font-weight:400;color:var(--c6-gray-500)">Caption / meta info / datas</div><div class="type-meta">--font-size-xs: 0.75rem (12px) / --font-weight-regular: 400</div></div>
+        <div class="type-sample"><div style="font-size:1.25rem;font-weight:700">R$ 1.234,56</div><div class="type-meta">Valores monetarios: --font-size-lg + --font-weight-bold</div></div>
+      </div>
+    </section>
+
+    <!-- 3. ESPACAMENTO -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">3. Espacamento & Bordas</h2>
+      <div class="ds-subsection">
+        <h3 class="ds-subsection-title">Escala de Espacamento</h3>
+        <div class="ds-showcase">
+          <div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap">
+            <div style="text-align:center"><div style="width:4px;height:4px;background:var(--c6-blue-500);margin:0 auto 8px"></div><span class="ds-code">4px</span></div>
+            <div style="text-align:center"><div style="width:8px;height:8px;background:var(--c6-blue-500);margin:0 auto 8px"></div><span class="ds-code">8px</span></div>
+            <div style="text-align:center"><div style="width:12px;height:12px;background:var(--c6-blue-500);margin:0 auto 8px"></div><span class="ds-code">12px</span></div>
+            <div style="text-align:center"><div style="width:16px;height:16px;background:var(--c6-blue-500);margin:0 auto 8px"></div><span class="ds-code">16px</span></div>
+            <div style="text-align:center"><div style="width:24px;height:24px;background:var(--c6-blue-500);margin:0 auto 8px"></div><span class="ds-code">24px</span></div>
+            <div style="text-align:center"><div style="width:32px;height:32px;background:var(--c6-blue-500);margin:0 auto 8px"></div><span class="ds-code">32px</span></div>
+            <div style="text-align:center"><div style="width:48px;height:48px;background:var(--c6-blue-500);margin:0 auto 8px"></div><span class="ds-code">48px</span></div>
+            <div style="text-align:center"><div style="width:64px;height:64px;background:var(--c6-blue-500);margin:0 auto 8px"></div><span class="ds-code">64px</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ds-subsection">
+        <h3 class="ds-subsection-title">Border Radius</h3>
+        <div class="ds-showcase">
+          <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+            <div style="text-align:center"><div style="width:48px;height:48px;background:var(--c6-blue-500);border-radius:4px;margin:0 auto 8px"></div><span class="ds-code">sm 4px</span></div>
+            <div style="text-align:center"><div style="width:48px;height:48px;background:var(--c6-blue-500);border-radius:8px;margin:0 auto 8px"></div><span class="ds-code">md 8px</span></div>
+            <div style="text-align:center"><div style="width:48px;height:48px;background:var(--c6-blue-500);border-radius:12px;margin:0 auto 8px"></div><span class="ds-code">lg 12px</span></div>
+            <div style="text-align:center"><div style="width:48px;height:48px;background:var(--c6-blue-500);border-radius:16px;margin:0 auto 8px"></div><span class="ds-code">xl 16px</span></div>
+            <div style="text-align:center"><div style="width:48px;height:48px;background:var(--c6-blue-500);border-radius:9999px;margin:0 auto 8px"></div><span class="ds-code">full</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SIDEBAR -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">4. Sidebar Navigation</h2>
+      <p class="ds-section-desc">Menu lateral escuro com navegacao principal do WebBanking.</p>
+      <div class="ds-showcase--dark ds-showcase" style="display:inline-block">
+        <div class="c6-sidebar">
+          <div class="c6-sidebar__header"><span class="c6-sidebar__user-name">Marcio Maebara</span></div>
+          <div class="c6-sidebar__account"><div class="c6-sidebar__account-badge"><span class="dot"></span> Real &bull;&bull;&bull;&bull;</div></div>
+          <button class="c6-sidebar__balance-toggle">Expandir saldos &#9662;</button>
+          <nav class="c6-sidebar__nav">
+            <a class="c6-sidebar__nav-item c6-sidebar__nav-item--active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Inicio</a>
+            <a class="c6-sidebar__nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg> Extrato</a>
+            <a class="c6-sidebar__nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Pix <span class="badge"></span></a>
+            <a class="c6-sidebar__nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14"/></svg> Transferir</a>
+            <a class="c6-sidebar__nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Pagar <span class="badge"></span></a>
+            <a class="c6-sidebar__nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/></svg> Cartoes <span class="chevron">&#8250;</span></a>
+            <a class="c6-sidebar__nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> C6 Invest</a>
+            <a class="c6-sidebar__nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Seguranca <span class="chevron">&#8250;</span></a>
+          </nav>
+          <div class="c6-sidebar__footer"><button class="c6-sidebar__collapse-btn">&#8249; Reduzir menu</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SEARCH BAR -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">5. Search Bar</h2>
+      <div class="ds-showcase">
+        <div class="c6-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--c6-gray-400)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="c6-search__input" type="text" placeholder='Diga o que voce procura. Exemplo "Pix"'></div>
+      </div>
+    </section>
+
+    <!-- 6. BOTOES -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">6. Botoes</h2>
+      <div class="ds-showcase">
+        <div class="ds-flex" style="margin-bottom:16px">
+          <button class="c6-btn c6-btn--primary">Primary</button>
+          <button class="c6-btn c6-btn--secondary">Secondary</button>
+          <button class="c6-btn c6-btn--ghost">Ghost</button>
+          <button class="c6-btn c6-btn--dark">Dark</button>
+        </div>
+        <div class="ds-flex">
+          <button class="c6-btn c6-btn--primary c6-btn--sm">Small</button>
+          <button class="c6-btn c6-btn--primary">Default</button>
+          <button class="c6-btn c6-btn--primary c6-btn--lg">Large</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INPUTS -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">7. Input Fields</h2>
+      <div class="ds-showcase">
+        <div style="display:grid;gap:16px;max-width:400px">
+          <div class="c6-input-group"><label class="c6-input-label">Nome completo</label><input class="c6-input" type="text" placeholder="Digite seu nome"></div>
+          <div class="c6-input-group"><label class="c6-input-label">Valor</label><input class="c6-input c6-input--currency" type="text" placeholder="R$ 0,00"></div>
+          <div class="c6-input-group"><label class="c6-input-label">Descricao</label><textarea class="c6-textarea" placeholder="Adicione uma descricao"></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TABS -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">8. Tabs</h2>
+      <div class="ds-subsection"><h3 class="ds-subsection-title">Underline Tabs</h3><div class="ds-showcase"><div class="c6-tabs"><button class="c6-tab c6-tab--active">Extrato</button><button class="c6-tab">Agendamentos</button></div></div></div>
+      <div class="ds-subsection"><h3 class="ds-subsection-title">Pill Tabs</h3><div class="ds-showcase"><div class="c6-pill-tabs"><button class="c6-pill-tab c6-pill-tab--active">Boletos e tributos</button><button class="c6-pill-tab">Pix Copia e Cola</button><button class="c6-pill-tab">DARF</button></div></div></div>
+      <div class="ds-subsection"><h3 class="ds-subsection-title">Currency Tabs</h3><div class="ds-showcase"><div class="c6-currency-tabs"><button class="c6-currency-tab c6-currency-tab--active"><div class="c6-currency-tab__icon c6-currency-tab__icon--green">R$</div><span class="c6-currency-tab__label">Real</span></button><button class="c6-currency-tab"><div class="c6-currency-tab__icon">US</div><span class="c6-currency-tab__label">Dolar</span></button><button class="c6-currency-tab"><div class="c6-currency-tab__icon">EU</div><span class="c6-currency-tab__label">Euro</span></button><button class="c6-currency-tab"><div class="c6-currency-tab__icon">At</div><span class="c6-currency-tab__label">Atomos</span></button></div></div></div>
+    </section>
+
+    <!-- 9. TOGGLE GROUP -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">9. Toggle Group</h2>
+      <div class="ds-showcase"><div class="c6-toggle-group"><button class="c6-toggle-btn c6-toggle-btn--active">PIX</button><button class="c6-toggle-btn">TED</button></div></div>
+    </section>
+
+    <!-- 10. STEPPER -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">10. Stepper / Progress</h2>
+      <div class="ds-showcase">
+        <div class="c6-stepper">
+          <div class="c6-stepper__step"><div class="c6-stepper__dot c6-stepper__dot--active"></div><span class="c6-stepper__label c6-stepper__label--active">Favorecido</span></div>
+          <div class="c6-stepper__line c6-stepper__line--completed"></div>
+          <div class="c6-stepper__step"><div class="c6-stepper__dot c6-stepper__dot--current"></div><span class="c6-stepper__label c6-stepper__label--active">Detalhes</span></div>
+          <div class="c6-stepper__line"></div>
+          <div class="c6-stepper__step"><div class="c6-stepper__dot"></div><span class="c6-stepper__label">Comprovante</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FILTER CHIPS -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">11. Filter Chips</h2>
+      <div class="ds-showcase"><div class="ds-flex"><button class="c6-chip c6-chip--active">Todos</button><button class="c6-chip">Entradas</button><button class="c6-chip">Saidas</button><button class="c6-chip">Periodo &#9662;</button></div></div>
+    </section>
+
+    <!-- 12. AVATAR -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">12. Avatar / Initials</h2>
+      <div class="ds-showcase"><div class="ds-flex"><div class="c6-avatar c6-avatar--sm">MH</div><div class="c6-avatar">MH</div><div class="c6-avatar c6-avatar--lg">MH</div></div></div>
+    </section>
+
+    <!-- 13. LIST ITEMS -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">13. List Items</h2>
+      <div class="ds-showcase" style="max-width:500px">
+        <div class="c6-list-item" style="margin-bottom:8px">
+          <div class="c6-avatar c6-avatar--sm">JS</div>
+          <div class="c6-list-item__content"><div class="c6-list-item__title">Joao Silva</div><div class="c6-list-item__subtitle">Itau Unibanco &bull; PIX</div></div>
+          <span style="color:var(--c6-gray-400)">&#8250;</span>
+        </div>
+        <div class="c6-list-item">
+          <div class="c6-avatar c6-avatar--sm">MS</div>
+          <div class="c6-list-item__content"><div class="c6-list-item__title">Maria Santos</div><div class="c6-list-item__subtitle">Bradesco &bull; TED</div></div>
+          <span style="color:var(--c6-gray-400)">&#8250;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. CARDS -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">14. Cards</h2>
+      <div style="display:grid;gap:16px;grid-template-columns:1fr 1fr 1fr">
+        <div class="c6-card"><div style="font-size:1rem;font-weight:600;margin-bottom:8px">Card Padrao</div><div style="font-size:0.875rem;color:var(--c6-gray-500)">Conteudo do card com borda e padding.</div></div>
+        <div class="c6-balance-card"><div class="c6-balance-card__label">Saldo disponivel</div><div class="c6-balance-card__value">R$ 12.450,00</div></div>
+        <div class="c6-credit-card"><div class="c6-credit-card__chip"></div><div class="c6-credit-card__info"><div class="c6-credit-card__label">Cartao C6</div><div class="c6-credit-card__number">&bull;&bull;&bull;&bull; 4521</div></div></div>
+      </div>
+    </section>
+
+    <!-- 15. SUMMARY TABLE -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">15. Summary Table</h2>
+      <div class="ds-showcase" style="max-width:500px">
+        <div class="c6-summary">
+          <div class="c6-summary__row"><span class="c6-summary__label">Valor</span><span class="c6-summary__value">R$ 1.500,00</span></div>
+          <div class="c6-summary__row"><span class="c6-summary__label">Data</span><span class="c6-summary__value">02/03/2026</span></div>
+          <div class="c6-summary__row"><span class="c6-summary__label">Tipo</span><span class="c6-summary__value">PIX</span></div>
+          <div class="c6-summary__row"><span class="c6-summary__label">Destino</span><span class="c6-summary__value">Joao Silva</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. INFO ROWS -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">16. Info Rows</h2>
+      <div class="ds-showcase" style="max-width:500px">
+        <div class="c6-info-row"><span class="c6-info-row__key">Nome</span><span class="c6-info-row__value">Joao Silva</span></div>
+        <div class="c6-info-row"><span class="c6-info-row__key">CPF</span><span class="c6-info-row__value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;-00</span></div>
+        <div class="c6-info-row"><span class="c6-info-row__key">Banco</span><span class="c6-info-row__value">Itau Unibanco</span></div>
+        <div class="c6-info-row"><span class="c6-info-row__key">Agencia / Conta</span><span class="c6-info-row__value">0001 / &bull;&bull;&bull;&bull;&bull;-0</span></div>
+      </div>
+    </section>
+
+    <!-- 17. BADGES -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">17. Badges / Status Tags</h2>
+      <div class="ds-showcase"><div class="ds-flex"><span class="c6-badge c6-badge--default">Default</span><span class="c6-badge c6-badge--success">Aprovado</span><span class="c6-badge c6-badge--warning">Pendente</span><span class="c6-badge c6-badge--info">Novo</span><span class="c6-badge c6-badge--danger">Recusado</span></div></div>
+    </section>
+
+    <!-- 18. EMPTY STATE -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">18. Empty State</h2>
+      <div class="ds-showcase">
+        <div class="c6-empty-state">
+          <svg class="c6-empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <div class="c6-empty-state__title">Nenhum lancamento encontrado</div>
+          <div class="c6-empty-state__desc">Os lancamentos do periodo selecionado aparecerao aqui.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. LINKS -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">19. Links</h2>
+      <div class="ds-showcase"><a class="c6-link">Ver detalhes</a> &nbsp; <a class="c6-link">Central de ajuda</a> &nbsp; <a class="c6-link">Termos de uso</a></div>
+    </section>
+
+    <!-- 20. FULL LAYOUT -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">20. Full Layout Example</h2>
+      <p class="ds-section-desc">Layout 3 colunas: Sidebar + Conteudo principal + Painel lateral.</p>
+      <div class="c6-layout">
+        <div style="width:200px;background:var(--c6-gray-900);padding:16px;color:var(--c6-gray-400);font-size:12px">
+          <div style="color:var(--c6-white);font-weight:600;margin-bottom:16px">Menu</div>
+          <div style="padding:8px 0;color:var(--c6-white);border-left:3px solid var(--c6-blue-500);padding-left:12px">Inicio</div>
+          <div style="padding:8px 0;padding-left:15px">Extrato</div>
+          <div style="padding:8px 0;padding-left:15px">Pix</div>
+          <div style="padding:8px 0;padding-left:15px">Transferir</div>
+        </div>
+        <div class="c6-layout__main">
+          <div style="font-size:16px;font-weight:700;margin-bottom:8px">Conteudo Principal</div>
+          <div style="color:var(--c6-gray-500);font-size:13px">Area central com o conteudo da pagina ativa.</div>
+        </div>
+        <div class="c6-layout__aside">
+          <div style="font-size:14px;font-weight:600;margin-bottom:8px">Painel Lateral</div>
+          <div style="color:var(--c6-gray-500);font-size:12px">Acoes rapidas e informacoes complementares.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 21. CSS VARIABLES -->
+    <section class="ds-section">
+      <h2 class="ds-section-title">21. CSS Variables Reference</h2>
+      <div class="code-block">/* Colors */
+--c6-black: #000000
+--c6-gray-950: #121214
+--c6-gray-900: #1a1a1e
+--c6-gray-800: #29292e
+--c6-gray-700: #3a3a40
+--c6-gray-600: #505059
+--c6-gray-500: #71717a
+--c6-gray-400: #a1a1aa
+--c6-gray-300: #d4d4d8
+--c6-gray-200: #e4e4e7
+--c6-gray-100: #f0f0f2
+--c6-gray-50: #f7f7f8
+--c6-white: #ffffff
+
+--c6-blue-600: #1a73e8
+--c6-blue-500: #2563eb
+--c6-blue-400: #3b82f6
+--c6-blue-100: #dbeafe
+
+--c6-yellow-500: #eab308
+--c6-yellow-400: #facc15
+--c6-yellow-300: #fde047
+
+--c6-green-500: #22c55e
+--c6-red-600: #dc2626
+--c6-card-red: #c62828
+
+/* Typography */
+--font-size-xs: 0.75rem (12px)
+--font-size-sm: 0.8125rem (13px)
+--font-size-base: 0.875rem (14px)
+--font-size-md: 1rem (16px)
+--font-size-lg: 1.25rem (20px)
+--font-size-xl: 1.5rem (24px)
+--font-size-2xl: 2rem (32px)
+
+/* Spacing */
+--space-1: 4px | --space-2: 8px | --space-3: 12px
+--space-4: 16px | --space-6: 24px | --space-8: 32px
+
+/* Border Radius */
+--radius-sm: 4px | --radius-md: 8px | --radius-lg: 12px
+--radius-xl: 16px | --radius-full: 9999px</div>
+    </section>
+
+  </div>
+</body>
+</html>
