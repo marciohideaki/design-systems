@@ -2,6 +2,21 @@
   <div class="page-title">Transferir</div>
   <div class="page-subtitle">Envie dinheiro para outras contas</div>
 
+  <div style="display:flex;gap:12px;margin-bottom:24px">
+    <button class="c6-btn c6-btn--primary" onclick="C6Router.navigateTo('pix')">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Pix
+    </button>
+    <button class="c6-btn c6-btn--secondary" onclick="C6Router.navigateTo('ted')">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+      TED
+    </button>
+    <button class="c6-btn c6-btn--secondary" onclick="C6Router.navigateTo('doc')">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      DOC
+    </button>
+  </div>
+
   <div class="c6-toggle-group" style="margin-bottom:20px">
     <button class="c6-toggle-btn c6-toggle-btn--active">PIX</button>
     <button class="c6-toggle-btn">TED</button>
@@ -20,7 +35,7 @@
       <div class="transfer-section__title">Data</div>
       <div class="c6-input-group">
         <label class="c6-input-label">Quando?</label>
-        <input type="date" class="c6-input">
+        <input type="date" class="c6-input" value="2026-03-03">
       </div>
     </div>
 

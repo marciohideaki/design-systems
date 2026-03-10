@@ -23,6 +23,8 @@
     c6pay:      { path: 'pages/app/c6pay.html',      type: 'app' },
     cobrar:     { path: 'pages/app/cobrar.html',     type: 'app' },
     seguranca:  { path: 'pages/app/seguranca.html',  type: 'app' },
+    ted:        { path: 'pages/app/ted.html',       type: 'app' },
+    doc:        { path: 'pages/app/doc.html',       type: 'app' },
   };
 
   // --- State ---

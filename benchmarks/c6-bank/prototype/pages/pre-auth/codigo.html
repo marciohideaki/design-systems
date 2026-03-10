@@ -1,20 +1,43 @@
-<div class="page-codigo">
-  <div class="codigo-box">
-    <div class="login-box__logo" style="margin-bottom:24px"><span>C6</span><span class="bank"> BANK</span></div>
-    <div class="codigo-box__title">Codigo de Seguranca</div>
-    <div class="codigo-box__subtitle">Digite o codigo de 6 digitos enviado ao seu dispositivo</div>
-    <div class="codigo-inputs">
-      <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
-      <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
-      <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
-      <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
-      <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
-      <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+<div class="auth-split">
+  <div class="auth-split__image" style="background: linear-gradient(135deg, #121214 0%, #1a1a1e 100%);">
+    <div class="auth-split__image-content">
+      <div class="auth-split__image-text" style="font-size:20px;margin-bottom:24px">Gere um codigo de seguranca</div>
+      <div class="auth-phone-mockup">
+        <div class="auth-phone-mockup__text">Digite este codigo no web banking para acessar sua conta</div>
+        <div class="auth-phone-mockup__dots">
+          <div class="auth-phone-mockup__dot"></div>
+          <div class="auth-phone-mockup__dot"></div>
+          <div class="auth-phone-mockup__dot"></div>
+          <div class="auth-phone-mockup__dot"></div>
+          <div class="auth-phone-mockup__dot"></div>
+          <div class="auth-phone-mockup__dot"></div>
+        </div>
+        <div class="auth-phone-mockup__link">Gerar codigo seguro</div>
+      </div>
+      <div class="auth-split__image-sub" style="margin-top:24px">Abra o app C6 Bank no seu celular e toque em "Seguranca" para gerar o codigo.</div>
     </div>
-    <button class="codigo-box__confirm" data-action="go-inicio">Confirmar</button>
-    <div class="codigo-box__info">
-      <div class="codigo-box__info-title">Locais Seguros</div>
-      <div class="codigo-box__info-text">Cadastre este dispositivo como local seguro para nao precisar digitar o codigo de seguranca nas proximas vezes.</div>
+  </div>
+  <div class="auth-split__form">
+    <div class="auth-split__form-inner">
+      <div class="codigo-box" style="padding:0;width:100%">
+        <div class="login-box__logo" style="margin-bottom:8px"><span>C6</span><span class="bank"> BANK</span></div>
+        <button class="codigo-box__back" data-action="go-senha">&#8592; Voltar</button>
+        <div class="codigo-box__title">Digite o codigo de seguranca</div>
+        <div class="codigo-box__subtitle">Para gerar seu codigo, toque em "Seguranca" na tela inicial do app e em "Codigo para web banking".</div>
+        <div class="codigo-inputs">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+          <input class="codigo-digit" type="text" maxlength="1" inputmode="numeric">
+        </div>
+        <button class="codigo-box__confirm" data-action="go-inicio">Confirmar</button>
+        <div class="codigo-box__info">
+          <div class="codigo-box__info-title">Locais Seguros</div>
+          <div class="codigo-box__info-text">Cadastre este dispositivo como local seguro para nao precisar digitar o codigo de seguranca nas proximas vezes. Acesse Seguranca no menu do app.</div>
+        </div>
+      </div>
     </div>
   </div>
 </div>

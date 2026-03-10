@@ -2,31 +2,63 @@
    C6 BANK - PAGE-SPECIFIC STYLES
    ============================================ */
 
-/* --- LOGIN PAGE --- */
+/* --- SPLIT AUTH LAYOUT (Login, Senha, Codigo) --- */
+.auth-split {
+  display: flex; height: 100vh; overflow: hidden;
+}
+.auth-split__image {
+  flex: 1; position: relative; overflow: hidden;
+  background: var(--c6-gray-950);
+}
+.auth-split__image-content {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; height: 100%; padding: 48px;
+  color: var(--c6-white); text-align: center;
+}
+.auth-split__image-logo { font-size: 28px; font-weight: 700; margin-bottom: 32px; letter-spacing: -0.5px; }
+.auth-split__image-logo .bank { font-weight: 300; letter-spacing: 3px; text-transform: uppercase; color: var(--c6-gray-400); }
+.auth-split__image-text { font-size: 24px; font-weight: 600; line-height: 1.3; max-width: 340px; margin-bottom: 12px; }
+.auth-split__image-sub { font-size: 14px; color: var(--c6-gray-400); max-width: 320px; line-height: 1.5; }
+
+.auth-split__form {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  background: var(--c6-white); padding: 48px;
+}
+.auth-split__form-inner { width: 100%; max-width: 400px; }
+
+/* --- LOGIN PAGE (Split) --- */
 .page-login {
   display: flex; align-items: center; justify-content: center;
-  height: 100vh; background: var(--c6-gray-950);
+  height: 100vh; background: var(--c6-white);
 }
 .login-box {
   width: 380px; text-align: center; padding: 40px;
 }
 .login-box__logo {
-  font-size: 32px; font-weight: 700; color: var(--c6-white); margin-bottom: 8px;
+  font-size: 32px; font-weight: 700; color: var(--c6-gray-950); margin-bottom: 8px;
 }
-.login-box__logo .bank { font-weight: 300; letter-spacing: 3px; text-transform: uppercase; color: var(--c6-gray-400); }
+.login-box__logo .bank { font-weight: 300; letter-spacing: 3px; text-transform: uppercase; color: var(--c6-gray-500); }
+.login-box__back {
+  display: flex; align-items: center; gap: 6px; font-size: 12px;
+  color: var(--c6-gray-500); cursor: pointer; margin-bottom: 32px; background: none; border: none;
+}
+.login-box__back:hover { color: var(--c6-gray-900); }
+.login-box__greeting { font-size: 12px; color: var(--c6-gray-500); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.login-box__name-large { font-size: 20px; font-weight: 700; color: var(--c6-gray-950); margin-bottom: 4px; }
+.login-box__welcome-sub { font-size: 14px; color: var(--c6-gray-500); margin-bottom: 40px; }
 .login-box__photo {
   width: 100px; height: 100px; border-radius: 50%;
-  background: var(--c6-gray-700); margin: 24px auto;
+  background: var(--c6-gray-300); margin: 24px auto;
   display: flex; align-items: center; justify-content: center;
-  font-size: 36px; color: var(--c6-gray-400);
+  font-size: 36px; color: var(--c6-gray-500);
   overflow: hidden;
 }
-.login-box__photo svg { width: 50px; height: 50px; stroke: var(--c6-gray-400); fill: none; stroke-width: 1.5; }
+.login-box__photo svg { width: 50px; height: 50px; stroke: var(--c6-gray-500); fill: none; stroke-width: 1.5; }
 .login-box__welcome {
-  font-size: 18px; font-weight: 600; color: var(--c6-white); margin-bottom: 4px;
+  font-size: 18px; font-weight: 600; color: var(--c6-gray-950); margin-bottom: 4px;
 }
 .login-box__name {
-  font-size: 14px; color: var(--c6-gray-400); margin-bottom: 32px;
+  font-size: 14px; color: var(--c6-gray-500); margin-bottom: 32px;
 }
 .login-box__actions {
   display: flex; flex-direction: column; gap: 12px;
@@ -41,25 +73,25 @@
 }
 .login-box__btn--primary:hover { background: var(--c6-yellow-400); }
 .login-box__btn--secondary {
-  background: transparent; color: var(--c6-white);
-  border: 1px solid var(--c6-gray-600);
+  background: transparent; color: var(--c6-gray-700);
+  border: 1px solid var(--c6-gray-300);
 }
-.login-box__btn--secondary:hover { border-color: var(--c6-gray-400); }
+.login-box__btn--secondary:hover { border-color: var(--c6-gray-500); }
 
-/* --- SENHA PAGE --- */
+/* --- SENHA PAGE (Split) --- */
 .page-senha {
   display: flex; align-items: center; justify-content: center;
-  height: 100vh; background: var(--c6-gray-950);
+  height: 100vh; background: var(--c6-white);
 }
 .senha-box { width: 380px; text-align: center; padding: 40px; }
-.senha-box__title { font-size: 18px; font-weight: 600; color: var(--c6-white); margin-bottom: 8px; }
-.senha-box__subtitle { font-size: 13px; color: var(--c6-gray-400); margin-bottom: 24px; }
+.senha-box__title { font-size: 18px; font-weight: 600; color: var(--c6-gray-950); margin-bottom: 8px; }
+.senha-box__subtitle { font-size: 13px; color: var(--c6-gray-500); margin-bottom: 24px; }
 .senha-box__dots {
   display: flex; justify-content: center; gap: 12px; margin-bottom: 32px;
 }
 .senha-dot {
   width: 14px; height: 14px; border-radius: 50%;
-  border: 2px solid var(--c6-gray-600); background: transparent;
+  border: 2px solid var(--c6-gray-400); background: transparent;
   transition: all 0.15s;
 }
 .senha-dot--filled { background: var(--c6-yellow-500); border-color: var(--c6-yellow-500); }
@@ -68,13 +100,13 @@
   gap: 8px; margin-bottom: 24px;
 }
 .senha-key {
-  padding: 14px 8px; background: var(--c6-gray-800); border: 1px solid var(--c6-gray-700);
-  border-radius: 8px; color: var(--c6-white); font-size: 14px; font-weight: 600;
+  padding: 14px 8px; background: var(--c6-white); border: 1px solid var(--c6-gray-300);
+  border-radius: 8px; color: var(--c6-gray-900); font-size: 14px; font-weight: 600;
   font-family: var(--font-family); cursor: pointer; transition: all 0.15s;
   text-align: center; line-height: 1.3;
 }
-.senha-key:hover { background: var(--c6-gray-700); }
-.senha-key span { display: block; font-size: 10px; color: var(--c6-gray-400); font-weight: 400; }
+.senha-key:hover { background: var(--c6-gray-100); }
+.senha-key span { display: block; font-size: 10px; color: var(--c6-gray-500); font-weight: 400; }
 .senha-box__enter {
   width: 100%; padding: 14px; background: var(--c6-yellow-500);
   color: var(--c6-gray-950); border: none; border-radius: 8px;
@@ -83,24 +115,29 @@
 .senha-box__enter:hover { background: var(--c6-yellow-400); }
 .senha-box__forgot {
   display: block; margin-top: 16px; font-size: 12px;
-  color: var(--c6-blue-400); cursor: pointer;
+  color: var(--c6-blue-500); cursor: pointer;
 }
 
-/* --- CODIGO SEGURANCA PAGE --- */
+/* --- CODIGO SEGURANCA PAGE (Split) --- */
 .page-codigo {
   display: flex; align-items: center; justify-content: center;
-  height: 100vh; background: var(--c6-gray-950);
+  height: 100vh; background: var(--c6-white);
 }
 .codigo-box { width: 400px; text-align: center; padding: 40px; }
-.codigo-box__title { font-size: 18px; font-weight: 600; color: var(--c6-white); margin-bottom: 8px; }
-.codigo-box__subtitle { font-size: 13px; color: var(--c6-gray-400); margin-bottom: 32px; }
+.codigo-box__back {
+  display: flex; align-items: center; gap: 6px; font-size: 12px;
+  color: var(--c6-gray-500); cursor: pointer; margin-bottom: 24px; background: none; border: none;
+}
+.codigo-box__back:hover { color: var(--c6-gray-900); }
+.codigo-box__title { font-size: 18px; font-weight: 600; color: var(--c6-gray-950); margin-bottom: 8px; }
+.codigo-box__subtitle { font-size: 13px; color: var(--c6-gray-500); margin-bottom: 32px; line-height: 1.5; }
 .codigo-inputs {
   display: flex; justify-content: center; gap: 10px; margin-bottom: 24px;
 }
 .codigo-digit {
-  width: 48px; height: 56px; background: var(--c6-gray-800);
-  border: 2px solid var(--c6-gray-700); border-radius: 8px;
-  color: var(--c6-white); font-size: 24px; font-weight: 700;
+  width: 48px; height: 56px; background: var(--c6-white);
+  border: 2px solid var(--c6-gray-300); border-radius: 8px;
+  color: var(--c6-gray-900); font-size: 24px; font-weight: 700;
   text-align: center; font-family: var(--font-family); outline: none;
 }
 .codigo-digit:focus { border-color: var(--c6-blue-500); }
@@ -111,11 +148,33 @@
 }
 .codigo-box__confirm:hover { background: var(--c6-yellow-400); }
 .codigo-box__info {
-  margin-top: 24px; padding: 16px; background: var(--c6-gray-850);
-  border-radius: 8px; text-align: left;
+  margin-top: 24px; padding: 16px; background: var(--c6-white);
+  border: 1px solid var(--c6-gray-200); border-radius: 8px; text-align: left;
 }
-.codigo-box__info-title { font-size: 12px; font-weight: 600; color: var(--c6-white); margin-bottom: 4px; }
-.codigo-box__info-text { font-size: 11px; color: var(--c6-gray-400); line-height: 1.5; }
+.codigo-box__info-title { font-size: 12px; font-weight: 600; color: var(--c6-gray-900); margin-bottom: 4px; }
+.codigo-box__info-text { font-size: 11px; color: var(--c6-gray-500); line-height: 1.5; }
+
+/* Phone mockup for 2FA left panel */
+.auth-phone-mockup {
+  width: 220px; height: 400px; background: var(--c6-gray-800);
+  border-radius: 28px; border: 3px solid var(--c6-gray-600);
+  margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.auth-phone-mockup::before {
+  content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 4px; background: var(--c6-gray-700); border-radius: 2px;
+}
+.auth-phone-mockup__text { font-size: 13px; color: var(--c6-gray-300); margin-bottom: 20px; line-height: 1.5; }
+.auth-phone-mockup__dots {
+  display: flex; gap: 8px; margin-bottom: 16px;
+}
+.auth-phone-mockup__dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c6-gray-600); border: 1px solid var(--c6-gray-500);
+}
+.auth-phone-mockup__link { font-size: 12px; color: var(--c6-blue-400); cursor: pointer; }
 
 /* --- INICIO (DASHBOARD) PAGE --- */
 .account-row { display: flex; align-items: stretch; gap: 16px; margin-bottom: 18px; }
@@ -577,3 +636,159 @@
   padding: 20px 0; text-align: center;
   font-size: 12px; color: var(--c6-gray-600);
 }
+
+/* ============================================
+   TRANSFER FLOW TABS (Pix, TED, DOC)
+   ============================================ */
+.transfer-flow-tabs {
+  display: flex; border-bottom: 2px solid var(--c6-gray-200); margin-bottom: 24px;
+}
+.transfer-flow-tab {
+  padding: 12px 24px; font-size: 13px; font-weight: 500;
+  color: var(--c6-gray-500); background: none; border: none;
+  cursor: pointer; position: relative; font-family: var(--font-family);
+  transition: color 0.15s;
+}
+.transfer-flow-tab:hover { color: var(--c6-gray-700); }
+.transfer-flow-tab--active { color: var(--c6-green-500); font-weight: 600; }
+.transfer-flow-tab--active::after {
+  content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 2px; background: var(--c6-green-500);
+}
+.transfer-flow-tab--completed { color: var(--c6-green-500); }
+.transfer-flow-tab--completed::before {
+  content: '\2713'; margin-right: 6px; font-size: 11px;
+}
+
+/* Transfer Flow Step Containers */
+.transfer-step { display: none; }
+.transfer-step--active { display: block; }
+
+/* --- FAVORECIDO STEP (enhanced) --- */
+.favorecido-search {
+  margin-bottom: 16px;
+}
+.favorecido-search__input {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--c6-gray-200);
+  border-radius: 8px; font-size: 13px; font-family: var(--font-family);
+  color: var(--c6-gray-900); outline: none; background: var(--c6-white);
+}
+.favorecido-search__input:focus { border-color: var(--c6-blue-500); }
+.favorecido-item__details {
+  font-size: 10px; color: var(--c6-gray-400); margin-top: 2px;
+}
+
+/* --- DETALHES STEP --- */
+.transfer-summary {
+  padding: 16px; background: var(--c6-gray-50); border-radius: 8px; margin-bottom: 16px;
+}
+.transfer-summary__row {
+  display: flex; justify-content: space-between; padding: 6px 0;
+  font-size: 12px;
+}
+.transfer-summary__label { color: var(--c6-gray-500); }
+.transfer-summary__value { color: var(--c6-gray-900); font-weight: 600; }
+.transfer-actions {
+  display: flex; gap: 12px; margin-top: 20px;
+}
+.transfer-actions .c6-btn { flex: 1; justify-content: center; }
+
+/* --- TOKEN CONFIRMATION MODAL --- */
+.token-modal {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,0.5); display: none;
+  align-items: center; justify-content: center;
+}
+.token-modal--visible { display: flex; }
+.token-modal__box {
+  width: 420px; background: var(--c6-white); border-radius: 16px;
+  padding: 40px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.token-modal__icon {
+  width: 56px; height: 56px; background: var(--c6-gray-100); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+.token-modal__icon svg { width: 28px; height: 28px; stroke: var(--c6-gray-600); fill: none; stroke-width: 1.8; }
+.token-modal__title { font-size: 18px; font-weight: 600; color: var(--c6-gray-900); margin-bottom: 8px; }
+.token-modal__subtitle { font-size: 13px; color: var(--c6-gray-500); margin-bottom: 24px; line-height: 1.5; }
+.token-modal__inputs {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 24px;
+}
+.token-modal__digit {
+  width: 44px; height: 52px; background: var(--c6-gray-50);
+  border: 2px solid var(--c6-gray-200); border-radius: 8px;
+  color: var(--c6-gray-900); font-size: 22px; font-weight: 700;
+  text-align: center; font-family: var(--font-family); outline: none;
+}
+.token-modal__digit:focus { border-color: var(--c6-blue-500); }
+.token-modal__confirm {
+  width: 100%; padding: 14px; background: var(--c6-yellow-500);
+  color: var(--c6-gray-950); border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600; font-family: var(--font-family); cursor: pointer;
+}
+.token-modal__confirm:hover { background: var(--c6-yellow-400); }
+.token-modal__cancel {
+  display: block; margin-top: 12px; font-size: 12px;
+  color: var(--c6-gray-500); cursor: pointer; background: none; border: none;
+  font-family: var(--font-family);
+}
+.token-modal__cancel:hover { color: var(--c6-gray-900); }
+
+/* --- COMPROVANTE STEP --- */
+.comprovante {
+  text-align: center; padding: 20px 0;
+}
+.comprovante__icon {
+  width: 72px; height: 72px; background: #dcfce7; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+.comprovante__icon svg { width: 36px; height: 36px; stroke: var(--c6-green-500); fill: none; stroke-width: 2.5; }
+.comprovante__title {
+  font-size: 20px; font-weight: 700; color: var(--c6-gray-900); margin-bottom: 4px;
+}
+.comprovante__subtitle {
+  font-size: 13px; color: var(--c6-gray-500); margin-bottom: 24px;
+}
+.comprovante__amount {
+  font-size: 32px; font-weight: 700; color: var(--c6-gray-900); margin-bottom: 24px;
+}
+.comprovante__details {
+  text-align: left; padding: 20px; background: var(--c6-gray-50);
+  border-radius: 12px; margin-bottom: 20px;
+}
+.comprovante__section-title {
+  font-size: 11px; font-weight: 600; color: var(--c6-gray-500);
+  text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; margin-top: 16px;
+}
+.comprovante__section-title:first-child { margin-top: 0; }
+.comprovante__row {
+  display: flex; justify-content: space-between; padding: 4px 0;
+}
+.comprovante__row-label { font-size: 12px; color: var(--c6-gray-500); }
+.comprovante__row-value { font-size: 12px; font-weight: 500; color: var(--c6-gray-900); text-align: right; }
+.comprovante__divider { height: 1px; background: var(--c6-gray-200); margin: 12px 0; }
+.comprovante__actions {
+  display: flex; gap: 12px; justify-content: center;
+}
+.comprovante__actions .c6-btn { min-width: 160px; justify-content: center; }
+
+/* --- TED/DOC INFO BANNER --- */
+.transfer-info-banner {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px;
+  background: #fef9c3; border: 1px solid #fde047; border-radius: 8px;
+  margin-bottom: 16px;
+}
+.transfer-info-banner__icon { flex-shrink: 0; margin-top: 1px; }
+.transfer-info-banner__icon svg { width: 16px; height: 16px; stroke: #854d0e; fill: none; stroke-width: 2; }
+.transfer-info-banner__text { font-size: 11px; color: #854d0e; line-height: 1.5; }
+
+/* --- TRANSFER TYPE HEADER --- */
+.transfer-type-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+}
+.transfer-type-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 16px; background: var(--c6-gray-900); color: var(--c6-white);
+  border-radius: 20px; font-size: 13px; font-weight: 600;
+}
+.transfer-type-badge svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }

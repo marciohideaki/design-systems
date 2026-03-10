@@ -1,0 +1,230 @@
+<div class="main-content page-doc">
+  <div class="page-title">DOC - Documento de Credito</div>
+  <div class="page-subtitle">Transferencias entre bancos com compensacao em D+1</div>
+
+  <!-- FLOW TABS -->
+  <div class="transfer-flow-tabs" id="doc-tabs">
+    <button class="transfer-flow-tab transfer-flow-tab--active" data-step="favorecido">Destinatario</button>
+    <button class="transfer-flow-tab" data-step="detalhes">Dados da DOC</button>
+    <button class="transfer-flow-tab" data-step="comprovante">Comprovante</button>
+  </div>
+
+  <!-- STEP 1: DESTINATARIO -->
+  <div class="transfer-step transfer-step--active" id="doc-step-favorecido">
+    <div style="font-size:15px;font-weight:600;color:var(--c6-gray-900);margin-bottom:16px">Para quem deseja transferir?</div>
+
+    <div class="transfer-info-banner">
+      <div class="transfer-info-banner__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="transfer-info-banner__text">DOCs possuem limite maximo de <strong>R$ 4.999,99</strong> por transacao. O credito ocorre no proximo dia util (D+1). Para valores superiores, utilize TED ou Pix.</div>
+    </div>
+
+    <div class="favorecido-search">
+      <input type="text" class="favorecido-search__input" placeholder="Buscar por nome ou dados bancarios">
+    </div>
+
+    <div style="font-size:12px;font-weight:600;color:var(--c6-gray-700);margin-bottom:10px">Favorecidos</div>
+    <div class="favorecidos-list">
+      <div class="favorecido-item" data-name="Marcio Hideaki Muller Maebara" data-bank="ITAU UNIBANCO S.A." data-ag="****4" data-conta="****9" data-cpf="***.***.215-748">
+        <div class="favorecido-item__avatar">MM</div>
+        <div class="favorecido-item__info">
+          <div class="favorecido-item__name">Marcio Hideaki Muller Maebara</div>
+          <div class="favorecido-item__bank">341 - ITAU UNIBANCO S.A.</div>
+          <div class="favorecido-item__details">Agencia: ****4 &bull; Conta corrente: ****9</div>
+        </div>
+      </div>
+      <div class="favorecido-item" data-name="Joao Silva" data-bank="BRADESCO S.A." data-ag="0001" data-conta="****5-0" data-cpf="***.***.*00-12">
+        <div class="favorecido-item__avatar">JS</div>
+        <div class="favorecido-item__info">
+          <div class="favorecido-item__name">Joao Silva</div>
+          <div class="favorecido-item__bank">237 - BRADESCO S.A.</div>
+          <div class="favorecido-item__details">Agencia: 0001 &bull; Conta corrente: ****5-0</div>
+        </div>
+      </div>
+      <div class="favorecido-item" data-name="Maria Santos" data-bank="BANCO DO BRASIL S.A." data-ag="3456" data-conta="****7-2" data-cpf="***.***.*88-90">
+        <div class="favorecido-item__avatar">MS</div>
+        <div class="favorecido-item__info">
+          <div class="favorecido-item__name">Maria Santos</div>
+          <div class="favorecido-item__bank">001 - BANCO DO BRASIL S.A.</div>
+          <div class="favorecido-item__details">Agencia: 3456 &bull; Conta poupanca: ****7-2</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--c6-gray-200)">
+      <div style="font-size:12px;font-weight:600;color:var(--c6-gray-700);margin-bottom:10px">Ou informe os dados manualmente</div>
+      <div class="c6-input-group" style="margin-bottom:12px">
+        <label class="c6-input-label">Banco</label>
+        <input type="text" class="c6-input" placeholder="Nome ou codigo do banco">
+      </div>
+      <div style="display:flex;gap:12px;margin-bottom:12px">
+        <div class="c6-input-group" style="flex:1">
+          <label class="c6-input-label">Agencia</label>
+          <input type="text" class="c6-input" placeholder="0000">
+        </div>
+        <div class="c6-input-group" style="flex:1">
+          <label class="c6-input-label">Conta</label>
+          <input type="text" class="c6-input" placeholder="00000-0">
+        </div>
+      </div>
+      <div class="c6-input-group" style="margin-bottom:12px">
+        <label class="c6-input-label">Tipo de conta</label>
+        <div class="c6-toggle-group">
+          <button class="c6-toggle-btn c6-toggle-btn--active">Corrente</button>
+          <button class="c6-toggle-btn">Poupanca</button>
+        </div>
+      </div>
+      <div class="c6-input-group" style="margin-bottom:12px">
+        <label class="c6-input-label">CPF/CNPJ do destinatario</label>
+        <input type="text" class="c6-input" placeholder="000.000.000-00">
+      </div>
+      <div class="c6-input-group" style="margin-bottom:12px">
+        <label class="c6-input-label">Nome completo</label>
+        <input type="text" class="c6-input" placeholder="Nome do destinatario">
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: DADOS DA DOC -->
+  <div class="transfer-step" id="doc-step-detalhes">
+    <div style="font-size:15px;font-weight:600;color:var(--c6-gray-900);margin-bottom:16px">Dados da DOC</div>
+
+    <div class="transfer-type-badge" style="margin-bottom:20px">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      DOC
+    </div>
+
+    <div class="transfer-info-banner" style="margin-bottom:20px">
+      <div class="transfer-info-banner__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="transfer-info-banner__text">Limite maximo por DOC: <strong>R$ 4.999,99</strong>. Credito em conta no proximo dia util.</div>
+    </div>
+
+    <div class="transfer-form" style="max-width:100%">
+      <div class="transfer-section">
+        <div class="transfer-section__title">Valor da transferencia</div>
+        <div class="c6-input-group">
+          <input type="text" class="c6-input c6-input--currency" placeholder="R$ 0,00">
+          <div style="font-size:11px;color:var(--c6-gray-500);margin-top:4px">Saldo disponivel: R$ 0,00 &bull; Limite DOC: R$ 4.999,99</div>
+        </div>
+      </div>
+
+      <div class="transfer-section">
+        <div class="transfer-section__title">Data da transferencia</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <input type="date" class="c6-input" style="max-width:200px" value="2026-03-03">
+          <span style="font-size:11px;color:var(--c6-gray-500)">credito em D+1</span>
+        </div>
+      </div>
+
+      <div class="transfer-section">
+        <div class="transfer-section__title">Descricao (opcional)</div>
+        <textarea class="c6-textarea" placeholder="Adicione uma descricao"></textarea>
+      </div>
+
+      <div class="transfer-summary">
+        <div class="transfer-summary__row">
+          <span class="transfer-summary__label">Saldo disponivel</span>
+          <span class="transfer-summary__value">R$ 0,00</span>
+        </div>
+        <div class="transfer-summary__row">
+          <span class="transfer-summary__label">Valor da transferencia</span>
+          <span class="transfer-summary__value">R$ 0,00</span>
+        </div>
+        <div class="transfer-summary__row">
+          <span class="transfer-summary__label">Saldo apos a transferencia</span>
+          <span class="transfer-summary__value">R$ 0,00</span>
+        </div>
+      </div>
+
+      <div class="transfer-recipient">
+        <div style="font-size:12px;font-weight:600;color:var(--c6-gray-700);margin-bottom:8px">Dados do destinatario</div>
+        <div class="transfer-recipient__row"><span class="transfer-recipient__label">Nome</span><span class="transfer-recipient__value" id="doc-dest-nome">--</span></div>
+        <div class="transfer-recipient__row"><span class="transfer-recipient__label">CPF</span><span class="transfer-recipient__value" id="doc-dest-cpf">--</span></div>
+        <div class="transfer-recipient__row"><span class="transfer-recipient__label">Banco</span><span class="transfer-recipient__value" id="doc-dest-banco">--</span></div>
+        <div class="transfer-recipient__row"><span class="transfer-recipient__label">Agencia</span><span class="transfer-recipient__value" id="doc-dest-ag">--</span></div>
+        <div class="transfer-recipient__row"><span class="transfer-recipient__label">Conta</span><span class="transfer-recipient__value" id="doc-dest-conta">--</span></div>
+      </div>
+
+      <div class="transfer-actions">
+        <button class="c6-btn c6-btn--secondary" data-flow-action="back-favorecido" data-flow="doc">Cancelar</button>
+        <button class="c6-btn c6-btn--primary" data-flow-action="go-token" data-flow="doc">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: COMPROVANTE -->
+  <div class="transfer-step" id="doc-step-comprovante">
+    <div class="comprovante">
+      <div class="comprovante__icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="comprovante__title">DOC realizada com sucesso!</div>
+      <div class="comprovante__subtitle">Previsao de credito: proximo dia util (D+1)</div>
+      <div class="comprovante__amount">R$ 0,00</div>
+
+      <div class="comprovante__details">
+        <div class="comprovante__section-title">Informacoes da transferencia</div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">Tipo</span>
+          <span class="comprovante__row-value">DOC</span>
+        </div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">Codigo de operacao</span>
+          <span class="comprovante__row-value">DOC2026030315428</span>
+        </div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">Data e hora</span>
+          <span class="comprovante__row-value">03/03/2026 15:42:18</span>
+        </div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">Valor</span>
+          <span class="comprovante__row-value">R$ 0,00</span>
+        </div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">Previsao de credito</span>
+          <span class="comprovante__row-value">04/03/2026</span>
+        </div>
+
+        <div class="comprovante__divider"></div>
+
+        <div class="comprovante__section-title">Remetente</div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">Nome</span>
+          <span class="comprovante__row-value">Marcio Maebara</span>
+        </div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">CPF</span>
+          <span class="comprovante__row-value">***.***.*15-74</span>
+        </div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">Banco</span>
+          <span class="comprovante__row-value">C6 Bank</span>
+        </div>
+
+        <div class="comprovante__divider"></div>
+
+        <div class="comprovante__section-title">Destinatario</div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">Nome</span>
+          <span class="comprovante__row-value" id="comp-doc-nome">--</span>
+        </div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">CPF</span>
+          <span class="comprovante__row-value" id="comp-doc-cpf">--</span>
+        </div>
+        <div class="comprovante__row">
+          <span class="comprovante__row-label">Banco</span>
+          <span class="comprovante__row-value" id="comp-doc-banco">--</span>
+        </div>
+      </div>
+
+      <div class="comprovante__actions">
+        <button class="c6-btn c6-btn--secondary">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          Compartilhar
+        </button>
+        <button class="c6-btn c6-btn--primary" data-flow-action="new-transfer" data-flow="doc">Nova transferencia</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="right-panel"></div>
